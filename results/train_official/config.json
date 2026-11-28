@@ -1,0 +1,58 @@
+{
+ "recipe": "R* (results/train_official/PREREG.md)",
+ "S": 25000,
+ "seed": 1000,
+ "plan": "lab only, alternating 5,000-step blocks, VLIA first",
+ "lerobot_commit": "79c68214070e392f04800ed092dd89e0b761f44e",
+ "lerobot_local_modified_files": [
+  "examples/tutorial/smolvla/using_smolvla_example.py",
+  "src/lerobot/common/train_utils.py",
+  "src/lerobot/configs/parser.py",
+  "src/lerobot/policies/factory.py",
+  "src/lerobot/policies/pretrained.py",
+  "src/lerobot/scripts/lerobot_eval.py"
+ ],
+ "lerobot_local_diff_file": "results/train_official/lerobot_local_changes.diff",
+ "lab_gpu": "NVIDIA RTX 2000 Ada 16 GB",
+ "torch": "2.11.0+cu128",
+ "probe_s_per_step": 1.31,
+ "probe_peak_vram_mib": 8696,
+ "commands": {
+  "all": "tmux new -s official \"bash /media/dhqg/d3/vlia-official/scripts/run_train_official_all.sh\""
+ },
+ "G1": {
+  "weights_max_abs_diff": 0.0,
+  "batch_max_abs_diff": 0.0,
+  "cfg_fields_differing": {
+   "push_to_hub": [
+    "False",
+    "True"
+   ],
+   "repo_id": [
+    "None",
+    "pepijn223/smolvla_libero"
+   ],
+   "pretrained_path": [
+    "None",
+    "lerobot/smolvla_base"
+   ],
+   "normalization_mapping": [
+    "{'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>, 'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>, 'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>}",
+    "{'VISUAL': 'IDENTITY', 'STATE': 'MEAN_STD', 'ACTION': 'MEAN_STD'}"
+   ],
+   "scheduler_decay_steps": [
+    "30000",
+    "25000"
+   ]
+  },
+  "loss_ours": 3.0285305976867676,
+  "loss_stock": 3.0285305976867676,
+  "loss_abs_diff": 0.0,
+  "G1a_pass": true,
+  "loss_plain_empty": 3.110874652862549,
+  "loss_vlia_zero_adapter_token_on": 3.195164203643799,
+  "G1b_token_on_abs_diff": 0.08428955078125,
+  "loss_vlia_token_off": 3.110874652862549,
+  "G1b_token_off_abs_diff": 0.0
+ }
+}
