@@ -1,0 +1,30 @@
+[
+ {
+  "action": "pour_milk",
+  "K": 4,
+  "dishes": [
+   "cereals",
+   "coffee",
+   "milk",
+   "pancake"
+  ]
+ },
+ {
+  "action": "crack_egg",
+  "K": 3,
+  "dishes": [
+   "friedegg",
+   "pancake",
+   "scrambledegg"
+  ]
+ },
+ {
+  "action": "take_plate",
+  "K": 3,
+  "dishes": [
+   "friedegg",
+   "pancake",
+   "scrambledegg"
+  ]
+ }
+]
