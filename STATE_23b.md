@@ -13,6 +13,18 @@
 ## CÁCH CHẠY TIẾP (khi Trang báo)
 - Nếu máy CHƯA tắt (pid 37371 còn, `ps -o stat -p 37371` = T): `kill -CONT 37368 37371` -> pipeline tự đi tiếp extract -> selftest -> partA -> partB -> table (log ~/vlia-nha/logs/stage23b_run.log).
 - Nếu máy ĐÃ tắt/khởi động lại: KHÔNG chạy lại run23b_pipeline.sh (sẽ ghi đè speed_6threads.md). Chạy:
-  `cd ~/vlia-nha && nohup bash -c 'export S23B_THREADS=6; for c in extract selftest partA partB table; do breakfast/scripts/run23b.sh $c || { echo "EXIT 1 ($c)"; exit 1; }; done; echo EXIT 0' >> logs/stage23b_run.log 2>&1 &`
+  `cd ~/vlia-nha && nohup bash -c 'export S23B_THREADS=4; for c in extract selftest partA partB table; do breakfast/scripts/run23b.sh $c || { echo "EXIT 1 ($c)"; exit 1; }; done; echo EXIT 0' >> logs/stage23b_run.log 2>&1 &`
   (extract bỏ qua video đã có trong /data/breakfast_siglip_cache).
 - Xong: STOP C, báo ngắn, hỏi "Ok commit cục bộ không?". Chưa commit file 23b nào.
+29/11 16:14 | CHẠY TIẾP sau reboot (vòng extract->table, 6 luồng), từ 67/492.
+29/11 19:18 | CHẠY TIẾP sau reboot lần 2, từ 130/492.
+29/11 22:08 | CHẠY TIẾP sau tắt máy lần 3 (19:41 poweroff sạch), từ 138/492. Thêm inhibit lid/shutdown.
+30/11 00:14 | máy tắt đột ngột ~00:08 (journal cụt, không có shutdown) -> CHẠY TIẾP từ 192/492; log nhiệt/RAM logs/stage23b_health.log.
+30/11 00:40 | Trang: hạ 4 luồng. Restart từ 203/492 (S23B_THREADS=4). DEVIATIONS mục 8. Nếu reboot: dùng lệnh resume với S23B_THREADS=4.
+30/11 09:20 | TẠM DỪNG (SIGSTOP 4609
+4611). Tiếp: kill -CONT 4609
+4611 (nếu chưa reboot).
+30/11 11:54 | CHẠY TIẾP sau reboot, 4 luồng, từ 480/492.
+30/11 12:16 | selftest lỗi: 1 cặp npz hỏng do sập máy (P21 salat) -> chuyển corrupt/, trích lại, chạy lại.
+30/11 12:25 | STOP C: pipeline EXIT 0, prereg hash OK, config.json. Kết luận câu 1. Chờ Trang ok commit.
+30/11 12:25 | STOP C: pipeline EXIT 0, prereg hash OK, config.json. Kết luận câu 1. Chờ Trang ok commit.
