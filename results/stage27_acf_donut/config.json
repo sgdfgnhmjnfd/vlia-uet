@@ -1,0 +1,148 @@
+{
+ "prereg_sha256": "ce496c221d3db911a97901e4601be993cc294344a7d301514b4506b61b7323bd",
+ "base_commit": "f25a16a",
+ "epochs": 150,
+ "seeds_final": [
+  0,
+  1,
+  2
+ ],
+ "inner_seed": 0,
+ "configs": [
+  [
+   "T-mean",
+   "G-const"
+  ],
+  [
+   "T-mean",
+   "G-adapt"
+  ],
+  [
+   "T-recent",
+   "G-const"
+  ],
+  [
+   "T-recent",
+   "G-adapt"
+  ]
+ ],
+ "threads": 4,
+ "bootstrap": 10000,
+ "G0": [
+  {
+   "cell": "videomae_robot S",
+   "stage22": 18.651641568308236,
+   "stage27": 18.651641568308236,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_robot M_end-2s",
+   "stage22": 23.75139906389906,
+   "stage27": 23.75139906389906,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_robot M_end-1s",
+   "stage22": 66.65763634513635,
+   "stage27": 66.65763634513635,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_robot M_end",
+   "stage22": 80.91736195902863,
+   "stage27": 80.91736195902863,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_head S",
+   "stage22": 27.197929385429386,
+   "stage27": 27.197929385429386,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_head M_end-2s",
+   "stage22": 42.76862026862027,
+   "stage27": 42.76862026862027,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_head M_end-1s",
+   "stage22": 73.32273436440103,
+   "stage27": 73.32273436440103,
+   "diff": 0.0
+  },
+  {
+   "cell": "videomae_head M_end",
+   "stage22": 74.49201261701262,
+   "stage27": 74.49201261701262,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_robot S",
+   "stage22": 27.786892891059555,
+   "stage27": 27.786892891059555,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_robot M_end-2s",
+   "stage22": 23.094686948853614,
+   "stage27": 23.094686948853614,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_robot M_end-1s",
+   "stage22": 26.33949769366436,
+   "stage27": 26.33949769366436,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_robot M_end",
+   "stage22": 32.50602021435355,
+   "stage27": 32.50602021435355,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_head S",
+   "stage22": 27.386082281915613,
+   "stage27": 27.386082281915613,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_head M_end-2s",
+   "stage22": 31.767526455026452,
+   "stage27": 31.767526455026452,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_head M_end-1s",
+   "stage22": 46.96835571835572,
+   "stage27": 46.96835571835572,
+   "diff": 0.0
+  },
+  {
+   "cell": "siglip_head M_end",
+   "stage22": 67.92722323972325,
+   "stage27": 67.92722323972325,
+   "diff": 0.0
+  }
+ ],
+ "G0_pass": true,
+ "H_ACF1": {
+  "diff": -0.2852292768959435,
+  "ci97.5": [
+   -0.3590332785725572,
+   -0.21049009578254751
+  ],
+  "pass": false
+ },
+ "H_ACF2": {
+  "diff": -0.2459164292497626,
+  "ci97.5": [
+   -0.3112749281072225,
+   -0.18182363012248579
+  ],
+  "pass": false
+ },
+ "NC": 0.26067146587979917,
+ "runtime_min": 36.14099038044612
+}
