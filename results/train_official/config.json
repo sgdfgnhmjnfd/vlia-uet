@@ -54,5 +54,53 @@
   "G1b_token_on_abs_diff": 0.08428955078125,
   "loss_vlia_token_off": 3.110874652862549,
   "G1b_token_off_abs_diff": 0.0
+ },
+ "evaluation": {
+  "milestone": 25000,
+  "units": 300,
+  "rows": {
+   "baseline correct": 119,
+   "VLIA I-only": 97,
+   "VLIA I-wrong": 0,
+   "baseline empty": 0,
+   "VLIA I-para": 85,
+   "VLIA I-goal": 76,
+   "baseline L-para": 13,
+   "baseline L-goal": 17,
+   "official checkpoint lerobot/smolvla_libero (correct)": 145,
+   "old recipe baseline 25k correct": 55,
+   "old recipe VLIA 25k I-only": 52,
+   "old recipe VLIA 100k I-only": 71
+  },
+  "N1": {
+   "rule": "N1",
+   "A": "VLIA I-only",
+   "B": "VLIA I-wrong",
+   "A_succ": 97,
+   "B_succ": 0,
+   "diff_pp": 32.33333333333333,
+   "ci_lo_pp": 27.0,
+   "ci_hi_pp": 37.666666666666664,
+   "A_only": 97,
+   "B_only": 0,
+   "mcnemar_p": 1.262177448353619e-29,
+   "verdict": "PASS",
+   "note": "primary: CI lower > 0"
+  },
+  "N2": {
+   "rule": "N2",
+   "A": "baseline correct",
+   "B": "old recipe baseline 25k correct",
+   "A_succ": 119,
+   "B_succ": 55,
+   "diff_pp": 21.333333333333336,
+   "ci_lo_pp": 15.333333333333332,
+   "ci_hi_pp": 27.333333333333332,
+   "A_only": 82,
+   "B_only": 18,
+   "mcnemar_p": 6.147806615047977e-11,
+   "verdict": "PASS",
+   "note": "primary: CI lower > 0"
+  }
  }
 }
