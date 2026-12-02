@@ -21,6 +21,7 @@ DATA = Path(
 )
 WORK = Path("/media/dhqg/d3/vlia_outputs/stage21a")
 FEAT = WORK / "features"
+ANALYSIS_CACHE = WORK / "analysis_cache"
 SIGLIP = Path(
     "/media/dhqg/d3/hf_cache/hub/models--google--siglip-so400m-patch14-384/"
     "snapshots/9fdffc58afc957d1a03a25b10dba0329ab15c2a3"
@@ -357,6 +358,19 @@ def fit_loso(X: np.ndarray, y: np.ndarray, rows: list[dict[str, Any]]) -> tuple[
     return probs, choices
 
 
+def cached_loso(
+    X: np.ndarray, y: np.ndarray, rows: list[dict[str, Any]], key: str
+) -> tuple[np.ndarray, dict[str, Any]]:
+    path = ANALYSIS_CACHE / f"loso_{key}.npz"
+    if path.exists():
+        with np.load(path) as cached:
+            return cached["probs"], json.loads(str(cached["choices"].item()))
+    probs, choices = fit_loso(X, y, rows)
+    atomic_npz(path, {"probs": probs, "choices": np.asarray(json.dumps(choices))})
+    state(f"cached LOSO predictions {key}")
+    return probs, choices
+
+
 def repeat_fold_ids(rows: list[dict[str, Any]]) -> np.ndarray:
     counts: dict[tuple[str, str], int] = {}
     order = sorted(range(len(rows)), key=lambda i: (rows[i]["session"], rows[i]["goal"], int(rows[i]["order_idx"])))
@@ -387,6 +401,17 @@ def fit_repeat_cv(X: np.ndarray, y: np.ndarray, rows: list[dict[str, Any]]) -> n
             lambda yy, pp: bal_acc(yy, pp, len(GOALS)),
         )
         probs[test] = fit_predict(X[train], y[train], X[test], C, len(GOALS))
+    return probs
+
+
+def cached_repeat_cv(X: np.ndarray, y: np.ndarray, rows: list[dict[str, Any]], key: str) -> np.ndarray:
+    path = ANALYSIS_CACHE / f"repeat4_{key}.npz"
+    if path.exists():
+        with np.load(path) as cached:
+            return cached["probs"]
+    probs = fit_repeat_cv(X, y, rows)
+    atomic_npz(path, {"probs": probs})
+    state(f"cached repeat4 predictions {key}")
     return probs
 
 
@@ -579,7 +604,7 @@ def cmd_eval(_args: argparse.Namespace) -> int:
     for reader in READERS:
         for view in VIEWS:
             Xs = _view_matrix(rows, reader, view, "S")
-            p_s, _ = fit_loso(Xs, y, rows)
+            p_s, _ = cached_loso(Xs, y, rows, f"{reader}_{view}_S")
             pred_s = p_s.argmax(1)
             for window in WINDOWS:
                 all_preds.extend(prediction_rows(rows, p_s, reader, view, window, "S", "LOSO"))
@@ -597,7 +622,7 @@ def cmd_eval(_args: argparse.Namespace) -> int:
         for view in VIEWS:
             for window in WINDOWS:
                 X = _view_matrix(rows, reader, view, window)
-                probs, choices = fit_loso(X, y, rows)
+                probs, choices = cached_loso(X, y, rows, f"{reader}_{view}_{window}_SM")
                 pred = probs.argmax(1)
                 scores = score_boot(y, pred, boot_idx)
                 lo, hi = ci(scores)
@@ -618,7 +643,7 @@ def cmd_eval(_args: argparse.Namespace) -> int:
             X = _view_matrix(rows, "cat", "tren", window)
             if mode == "S":
                 X = _view_matrix(rows, "cat", "tren", "S")
-            probs = fit_repeat_cv(X, y, rows)
+            probs = cached_repeat_cv(X, y, rows, f"{window}_{mode}")
             all_preds.extend(prediction_rows(rows, probs, "cat", "tren", window, mode, "repeat4"))
             pred = probs.argmax(1)
             scores = score_boot(y, pred, boot_idx)
@@ -670,21 +695,30 @@ def cmd_eval(_args: argparse.Namespace) -> int:
     from stage18_scene_motion import choose_C, fit_predict, bal_acc
     X = _view_matrix(rows, "cat", "tren", "p50")
     sessions = np.asarray([r["session"] for r in rows])
-    rng = np.random.default_rng(SEED)
+    perm_cache = ANALYSIS_CACHE / "negative_control"
+    perm_cache.mkdir(parents=True, exist_ok=True)
     perm_rows = []
     for rep in range(N_PERM):
-        pred = np.empty(len(rows), dtype=int)
-        for fold in sorted(set(sessions)):
-            test = sessions == fold
-            train = ~test
-            train_rows = [r for r, keep in zip(rows, train) if keep]
-            shuffled = y[train].copy()
-            rng.shuffle(shuffled)
-            C, _, _ = choose_C(
-                X[train], shuffled, inner_fold_ids(train_rows), len(GOALS),
-                lambda yy, pp: bal_acc(yy, pp, len(GOALS)),
-            )
-            pred[test] = fit_predict(X[train], shuffled, X[test], C, len(GOALS)).argmax(1)
+        perm_path = perm_cache / f"rep_{rep:02d}.npz"
+        if perm_path.exists():
+            with np.load(perm_path) as cached:
+                pred = cached["pred"]
+        else:
+            pred = np.empty(len(rows), dtype=int)
+            for fold_i, fold in enumerate(sorted(set(sessions))):
+                test = sessions == fold
+                train = ~test
+                train_rows = [r for r, keep in zip(rows, train) if keep]
+                shuffled = y[train].copy()
+                fold_rng = np.random.default_rng(SEED + rep * 100 + fold_i)
+                fold_rng.shuffle(shuffled)
+                C, _, _ = choose_C(
+                    X[train], shuffled, inner_fold_ids(train_rows), len(GOALS),
+                    lambda yy, pp: bal_acc(yy, pp, len(GOALS)),
+                )
+                pred[test] = fit_predict(X[train], shuffled, X[test], C, len(GOALS)).argmax(1)
+            atomic_npz(perm_path, {"pred": pred})
+            state(f"cached negative-control prediction repeat {rep + 1}/{N_PERM}")
         perm_rows.append({"repeat": rep, "accuracy": float(np.mean(pred == y))})
     _write_csv(RES / "negative_control.csv", perm_rows)
 
