@@ -426,7 +426,14 @@ def ci(values: np.ndarray, level: float = 0.95) -> tuple[float, float]:
 
 
 def score_boot(y: np.ndarray, pred: np.ndarray, idx: np.ndarray) -> np.ndarray:
-    return (pred[idx] == y[idx]).mean(axis=1)
+    sampled_y, sampled_pred = y[idx], pred[idx]
+    correct = sampled_pred == sampled_y
+    recalls = []
+    for goal in range(len(GOALS)):
+        mask = sampled_y == goal
+        with np.errstate(invalid="ignore", divide="ignore"):
+            recalls.append(np.where(mask.sum(axis=1) > 0, (correct & mask).sum(axis=1) / mask.sum(axis=1), np.nan))
+    return np.nanmean(np.stack(recalls, axis=1), axis=1)
 
 
 def prediction_rows(
@@ -480,6 +487,9 @@ def cmd_selftest(_args: argparse.Namespace) -> int:
         windows = make_windows({"t_on_s": 2.0, "t_end_s": 8.0}, 6.0)
         assert all(0 <= end <= 6.0 for end in windows.values())
         assert windows["S"] == 0 and windows["p100"] <= 6.0
+    labels = np.repeat(np.arange(len(GOALS)), 12)
+    idx = bootstrap_indices(labels, n=8)
+    assert np.allclose(score_boot(labels, labels, idx), 1.0)
     # Inner selection receives only the two training sessions; the held-out session is absent.
     train_rows = [r for r in rows if r["session"] != "s3"]
     assert set(inner_fold_ids(train_rows)) == {"s1", "s2"}
@@ -757,6 +767,7 @@ def _write_report(
     r0_ok = r0 <= .20
     h1_ok = h1_diff >= .10 and h1_ci[0] > 0
     h2_ok = h2_diff >= .10 and h2_ci[0] > 0
+    h1_status = "NOT CLAIMED (R0 FAIL)" if not r0_ok else ("PASS" if h1_ok else "FAIL")
     lines = [
         "# Stage 21A results",
         "",
@@ -779,7 +790,7 @@ def _write_report(
         "## Preregistered gates",
         "",
         f"- **R0:** {'PASS' if r0_ok else 'FAIL'}; cat/tren/S = {r0:.3f} (limit 0.200).",
-        f"- **H1:** {'PASS' if h1_ok else 'FAIL'}; p50 (S+M) − S = {h1_diff:+.3f}, "
+        f"- **H1:** {h1_status}; p50 (S+M) − S = {h1_diff:+.3f}, "
         f"95% paired CI [{h1_ci[0]:+.3f}, {h1_ci[1]:+.3f}].",
         f"- **H2:** {'PASS' if h2_ok else 'FAIL'}; On+1 − Pre = {h2_diff:+.3f}, "
         f"97.5% paired CI [{h2_ci[0]:+.3f}, {h2_ci[1]:+.3f}].",
