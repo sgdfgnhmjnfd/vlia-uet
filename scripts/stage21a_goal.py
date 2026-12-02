@@ -151,7 +151,7 @@ def decode_video(
     sig_indices = np.clip(np.floor(sig_times * fps + 1e-8).astype(int), 0, frame_count - 1)
     ends = make_windows(row, duration)
     vm_indices = {
-        name: np.clip(np.floor(np.linspace(0.0, end, NF) * fps + 1e-8).astype(int), 0, frame_count - 1)
+        name: np.clip(source_frame_indices(end, fps), 0, frame_count - 1)
         for name, end in ends.items()
     }
     wanted_set = set(int(i) for i in sig_indices)
@@ -193,6 +193,10 @@ def make_windows(row: dict[str, Any], duration: float) -> dict[str, float]:
     return {key: min(duration, max(0.0, value)) for key, value in ends.items()}
 
 
+def source_frame_indices(end_s: float, fps: float) -> np.ndarray:
+    return np.floor(np.linspace(0.0, max(0.0, end_s), NF) * fps + 1e-8).astype(int)
+
+
 def feature_siglip(z: np.ndarray, times: np.ndarray, end_s: float) -> tuple[np.ndarray, np.ndarray]:
     chosen = np.flatnonzero(times <= end_s + 1e-8)
     if not len(chosen):
@@ -205,7 +209,7 @@ def feature_siglip(z: np.ndarray, times: np.ndarray, end_s: float) -> tuple[np.n
 def temporal_sample(frames_by_index: dict[int, np.ndarray], fps: float, end_s: float) -> np.ndarray:
     import cv2
 
-    indices = np.floor(np.linspace(0.0, end_s, NF) * fps + 1e-8).astype(int)
+    indices = source_frame_indices(end_s, fps)
     out = []
     for i in indices:
         image = cv2.resize(frames_by_index[int(i)], (224, 224), interpolation=cv2.INTER_LINEAR)
@@ -487,6 +491,9 @@ def cmd_selftest(_args: argparse.Namespace) -> int:
         windows = make_windows({"t_on_s": 2.0, "t_end_s": 8.0}, 6.0)
         assert all(0 <= end <= 6.0 for end in windows.values())
         assert windows["S"] == 0 and windows["p100"] <= 6.0
+    for endpoint in (0.0, 0.5, 1.75, 4.0):
+        frame_times = source_frame_indices(endpoint, 29.97) / 29.97
+        assert np.all(frame_times <= endpoint + 1e-8)
     labels = np.repeat(np.arange(len(GOALS)), 12)
     idx = bootstrap_indices(labels, n=8)
     assert np.allclose(score_boot(labels, labels, idx), 1.0)
