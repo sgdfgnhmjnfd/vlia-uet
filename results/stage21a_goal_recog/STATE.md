@@ -1,0 +1,167 @@
+- 2026-12-02 14:36:30 | GPU speed benchmark complete: {"clips": [{"clip_id": "s1_01_G08", "elapsed_seconds": 11.746925830841064, "views": {"ego": {"elapsed_seconds": 4.710466146469116, "siglip_frames": 29}, "tren": {"elapsed_seconds": 7.036453008651733, "siglip_frames": 29}}}, {"clip_id": "s1_40_G03", "elapsed_seconds": 9.974883317947388, "views": {"ego": {"elapsed_seconds": 4.19972562789917, "siglip_frames": 25}, "tren": {"elapsed_seconds": 5.775149822235107, "siglip_frames": 25}}}, {"clip_id": "s2_20_G02", "elapsed_seconds": 17.939719200134277, "views": {"ego": {"elapsed_seconds": 8.981709480285645, "siglip_frames": 41}, "tren": {"elapsed_seconds": 8.958005666732788, "siglip_frames": 41}}}, {"clip_id": "s3_26_G03", "elapsed_seconds": 10.020282506942749, "views": {"ego": {"elapsed_seconds": 4.544302463531494, "siglip_frames": 23}, "tren": {"elapsed_seconds": 5.475975036621094, "siglip_frames": 23}}}, {"clip_id": "s3_15_G10", "elapsed_seconds": 13.569418907165527, "views": {"ego": {"elapsed_seconds": 6.7298359870910645, "siglip_frames": 29}, "tren": {"elapsed_seconds": 6.839578866958618, "siglip_frames": 29}}}], "device": "cuda", "estimated_full_240_video_hours": 0.42167630036671955, "method": "five preregistered clips, both views, nine causal windows; encoder only", "total_seconds": 63.251444578170776}
+- 2026-12-02 14:39:56 | GPU speed benchmark complete: {"clips": [{"clip_id": "s1_01_G08", "elapsed_seconds": 11.566668033599854, "views": {"ego": {"elapsed_seconds": 4.7880425453186035, "siglip_frames": 29}, "tren": {"elapsed_seconds": 6.778613090515137, "siglip_frames": 29}}}, {"clip_id": "s1_40_G03", "elapsed_seconds": 10.128000497817993, "views": {"ego": {"elapsed_seconds": 4.168259382247925, "siglip_frames": 25}, "tren": {"elapsed_seconds": 5.9597327709198, "siglip_frames": 25}}}, {"clip_id": "s2_20_G02", "elapsed_seconds": 18.738564491271973, "views": {"ego": {"elapsed_seconds": 9.366511106491089, "siglip_frames": 41}, "tren": {"elapsed_seconds": 9.372048139572144, "siglip_frames": 41}}}, {"clip_id": "s3_26_G03", "elapsed_seconds": 10.299324750900269, "views": {"ego": {"elapsed_seconds": 4.633780479431152, "siglip_frames": 23}, "tren": {"elapsed_seconds": 5.665539979934692, "siglip_frames": 23}}}, {"clip_id": "s3_15_G10", "elapsed_seconds": 14.15040373802185, "views": {"ego": {"elapsed_seconds": 6.976944446563721, "siglip_frames": 29}, "tren": {"elapsed_seconds": 7.173455476760864, "siglip_frames": 29}}}], "device": "cuda", "estimated_full_240_video_hours": 0.4325549348195394, "method": "five preregistered clips, both views, nine causal windows; encoder only", "total_seconds": 64.88323950767517}
+- 2026-12-02 14:41:24 | extract progress 10/240; new=10; elapsed=54s; ETA=1236s
+- 2026-12-02 14:42:08 | extract progress 20/240; new=20; elapsed=98s; ETA=1074s
+- 2026-12-02 14:42:55 | extract progress 30/240; new=30; elapsed=145s; ETA=1017s
+- 2026-12-02 14:43:37 | extract progress 40/240; new=40; elapsed=186s; ETA=932s
+- 2026-12-02 14:44:20 | extract progress 50/240; new=50; elapsed=230s; ETA=873s
+- 2026-12-02 14:45:15 | extract progress 60/240; new=60; elapsed=285s; ETA=854s
+- 2026-12-02 14:46:04 | extract progress 70/240; new=70; elapsed=334s; ETA=811s
+- 2026-12-02 14:47:02 | extract progress 80/240; new=80; elapsed=392s; ETA=784s
+- 2026-12-02 14:47:56 | extract progress 90/240; new=90; elapsed=445s; ETA=742s
+- 2026-12-02 14:48:54 | extract progress 100/240; new=100; elapsed=504s; ETA=705s
+- 2026-12-02 14:49:44 | extract progress 110/240; new=110; elapsed=554s; ETA=655s
+- 2026-12-02 14:50:42 | extract progress 120/240; new=120; elapsed=611s; ETA=611s
+- 2026-12-02 14:51:40 | extract progress 130/240; new=130; elapsed=669s; ETA=566s
+- 2026-12-02 14:52:37 | extract progress 140/240; new=140; elapsed=727s; ETA=519s
+- 2026-12-02 14:53:42 | extract progress 150/240; new=150; elapsed=792s; ETA=475s
+- 2026-12-02 14:54:36 | extract progress 160/240; new=160; elapsed=846s; ETA=423s
+- 2026-12-02 14:55:44 | extract progress 170/240; new=170; elapsed=914s; ETA=376s
+- 2026-12-02 14:56:56 | extract progress 180/240; new=180; elapsed=986s; ETA=329s
+- 2026-12-02 14:58:08 | extract progress 190/240; new=190; elapsed=1058s; ETA=278s
+- 2026-12-02 14:59:10 | extract progress 200/240; new=200; elapsed=1120s; ETA=224s
+- 2026-12-02 15:00:28 | extract progress 210/240; new=210; elapsed=1198s; ETA=171s
+- 2026-12-02 15:01:25 | extract progress 220/240; new=220; elapsed=1255s; ETA=114s
+- 2026-12-02 15:02:23 | extract progress 230/240; new=230; elapsed=1313s; ETA=57s
+- 2026-12-02 15:03:34 | extract progress 240/240; new=240; elapsed=1384s; ETA=0s
+- 2026-12-02 15:03:34 | extraction complete in 1384s
+- 2026-12-02 15:03:55 | cached LOSO predictions siglip_tren_S
+- 2026-12-02 15:04:00 | cached LOSO predictions siglip_ego_S
+- 2026-12-02 15:05:04 | cached LOSO predictions siglip_tren+ego_S
+- 2026-12-02 15:05:10 | cached LOSO predictions videomae_tren_S
+- 2026-12-02 15:05:15 | cached LOSO predictions videomae_ego_S
+- 2026-12-02 15:05:22 | cached LOSO predictions videomae_tren+ego_S
+- 2026-12-02 15:05:31 | cached LOSO predictions cat_tren_S
+- 2026-12-02 15:05:37 | cached LOSO predictions cat_ego_S
+- 2026-12-02 15:05:45 | cached LOSO predictions cat_tren+ego_S
+- 2026-12-02 15:05:50 | cached LOSO predictions siglip_tren_S_SM
+- 2026-12-02 15:05:59 | cached LOSO predictions siglip_tren_Pre_SM
+- 2026-12-02 15:06:08 | cached LOSO predictions siglip_tren_On+0.5_SM
+- 2026-12-02 15:06:18 | cached LOSO predictions siglip_tren_On+1_SM
+- 2026-12-02 15:06:29 | cached LOSO predictions siglip_tren_On+2_SM
+- 2026-12-02 15:06:37 | cached LOSO predictions siglip_tren_p25_SM
+- 2026-12-02 15:06:46 | cached LOSO predictions siglip_tren_p50_SM
+- 2026-12-02 15:06:57 | cached LOSO predictions siglip_tren_p75_SM
+- 2026-12-02 15:07:07 | cached LOSO predictions siglip_tren_p100_SM
+- 2026-12-02 15:07:13 | cached LOSO predictions siglip_ego_S_SM
+- 2026-12-02 15:07:21 | cached LOSO predictions siglip_ego_Pre_SM
+- 2026-12-02 15:07:29 | cached LOSO predictions siglip_ego_On+0.5_SM
+- 2026-12-02 15:07:38 | cached LOSO predictions siglip_ego_On+1_SM
+- 2026-12-02 15:07:48 | cached LOSO predictions siglip_ego_On+2_SM
+- 2026-12-02 15:07:57 | cached LOSO predictions siglip_ego_p25_SM
+- 2026-12-02 15:08:07 | cached LOSO predictions siglip_ego_p50_SM
+- 2026-12-02 15:08:14 | cached LOSO predictions siglip_ego_p75_SM
+- 2026-12-02 15:08:21 | cached LOSO predictions siglip_ego_p100_SM
+- 2026-12-02 15:08:29 | cached LOSO predictions siglip_tren+ego_S_SM
+- 2026-12-02 15:08:41 | cached LOSO predictions siglip_tren+ego_Pre_SM
+- 2026-12-02 15:08:55 | cached LOSO predictions siglip_tren+ego_On+0.5_SM
+- 2026-12-02 15:09:05 | cached LOSO predictions siglip_tren+ego_On+1_SM
+- 2026-12-02 15:09:19 | cached LOSO predictions siglip_tren+ego_On+2_SM
+- 2026-12-02 15:09:28 | cached LOSO predictions siglip_tren+ego_p25_SM
+- 2026-12-02 15:09:38 | cached LOSO predictions siglip_tren+ego_p50_SM
+- 2026-12-02 15:09:51 | cached LOSO predictions siglip_tren+ego_p75_SM
+- 2026-12-02 15:10:11 | cached LOSO predictions siglip_tren+ego_p100_SM
+- 2026-12-02 15:10:17 | cached LOSO predictions videomae_tren_S_SM
+- 2026-12-02 15:10:25 | cached LOSO predictions videomae_tren_Pre_SM
+- 2026-12-02 15:10:34 | cached LOSO predictions videomae_tren_On+0.5_SM
+- 2026-12-02 15:10:42 | cached LOSO predictions videomae_tren_On+1_SM
+- 2026-12-02 15:10:49 | cached LOSO predictions videomae_tren_On+2_SM
+- 2026-12-02 15:10:56 | cached LOSO predictions videomae_tren_p25_SM
+- 2026-12-02 15:11:05 | cached LOSO predictions videomae_tren_p50_SM
+- 2026-12-02 15:11:11 | cached LOSO predictions videomae_tren_p75_SM
+- 2026-12-02 15:11:17 | cached LOSO predictions videomae_tren_p100_SM
+- 2026-12-02 15:11:22 | cached LOSO predictions videomae_ego_S_SM
+- 2026-12-02 15:11:29 | cached LOSO predictions videomae_ego_Pre_SM
+- 2026-12-02 15:11:34 | cached LOSO predictions videomae_ego_On+0.5_SM
+- 2026-12-02 15:11:41 | cached LOSO predictions videomae_ego_On+1_SM
+- 2026-12-02 15:11:47 | cached LOSO predictions videomae_ego_On+2_SM
+- 2026-12-02 15:11:54 | cached LOSO predictions videomae_ego_p25_SM
+- 2026-12-02 15:12:00 | cached LOSO predictions videomae_ego_p50_SM
+- 2026-12-02 15:12:08 | cached LOSO predictions videomae_ego_p75_SM
+- 2026-12-02 15:12:13 | cached LOSO predictions videomae_ego_p100_SM
+- 2026-12-02 15:12:21 | cached LOSO predictions videomae_tren+ego_S_SM
+- 2026-12-02 15:12:32 | cached LOSO predictions videomae_tren+ego_Pre_SM
+- 2026-12-02 15:12:43 | cached LOSO predictions videomae_tren+ego_On+0.5_SM
+- 2026-12-02 15:12:57 | cached LOSO predictions videomae_tren+ego_On+1_SM
+- 2026-12-02 15:13:08 | cached LOSO predictions videomae_tren+ego_On+2_SM
+- 2026-12-02 15:13:20 | cached LOSO predictions videomae_tren+ego_p25_SM
+- 2026-12-02 15:13:31 | cached LOSO predictions videomae_tren+ego_p50_SM
+- 2026-12-02 15:13:39 | cached LOSO predictions videomae_tren+ego_p75_SM
+- 2026-12-02 15:13:50 | cached LOSO predictions videomae_tren+ego_p100_SM
+- 2026-12-02 15:13:59 | cached LOSO predictions cat_tren_S_SM
+- 2026-12-02 15:14:09 | cached LOSO predictions cat_tren_Pre_SM
+- 2026-12-02 15:14:23 | cached LOSO predictions cat_tren_On+0.5_SM
+- 2026-12-02 15:14:37 | cached LOSO predictions cat_tren_On+1_SM
+- 2026-12-02 15:14:49 | cached LOSO predictions cat_tren_On+2_SM
+- 2026-12-02 15:15:04 | cached LOSO predictions cat_tren_p25_SM
+- 2026-12-02 15:15:14 | cached LOSO predictions cat_tren_p50_SM
+- 2026-12-02 15:15:14 | LOSO cat/tren/p50 selected C s1: {"C": 10.0, "edge_extension": null, "inner_scores": {"0.01": 0.1875, "0.1": 0.1875, "1.0": 0.1875, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:15:14 | LOSO cat/tren/p50 selected C s2: {"C": 0.001, "edge_extension": 0.001, "inner_scores": {"0.001": 0.1625, "0.01": 0.15, "0.1": 0.1375, "1.0": 0.1375, "10.0": 0.1375, "100.0": 0.1375}}
+- 2026-12-02 15:15:14 | LOSO cat/tren/p50 selected C s3: {"C": 1.0, "edge_extension": null, "inner_scores": {"0.01": 0.175, "0.1": 0.1875, "1.0": 0.2, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:15:23 | cached LOSO predictions cat_tren_p75_SM
+- 2026-12-02 15:15:34 | cached LOSO predictions cat_tren_p100_SM
+- 2026-12-02 15:15:41 | cached LOSO predictions cat_ego_S_SM
+- 2026-12-02 15:15:52 | cached LOSO predictions cat_ego_Pre_SM
+- 2026-12-02 15:16:06 | cached LOSO predictions cat_ego_On+0.5_SM
+- 2026-12-02 15:16:14 | cached LOSO predictions cat_ego_On+1_SM
+- 2026-12-02 15:16:28 | cached LOSO predictions cat_ego_On+2_SM
+- 2026-12-02 15:16:40 | cached LOSO predictions cat_ego_p25_SM
+- 2026-12-02 15:16:52 | cached LOSO predictions cat_ego_p50_SM
+- 2026-12-02 15:17:04 | cached LOSO predictions cat_ego_p75_SM
+- 2026-12-02 15:17:17 | cached LOSO predictions cat_ego_p100_SM
+- 2026-12-02 15:17:26 | cached LOSO predictions cat_tren+ego_S_SM
+- 2026-12-02 15:17:42 | cached LOSO predictions cat_tren+ego_Pre_SM
+- 2026-12-02 15:17:58 | cached LOSO predictions cat_tren+ego_On+0.5_SM
+- 2026-12-02 15:18:18 | cached LOSO predictions cat_tren+ego_On+1_SM
+- 2026-12-02 15:18:30 | cached LOSO predictions cat_tren+ego_On+2_SM
+- 2026-12-02 15:18:44 | cached LOSO predictions cat_tren+ego_p25_SM
+- 2026-12-02 15:19:01 | cached LOSO predictions cat_tren+ego_p50_SM
+- 2026-12-02 15:19:08 | cached LOSO predictions cat_tren+ego_p75_SM
+- 2026-12-02 15:19:18 | cached LOSO predictions cat_tren+ego_p100_SM
+- 2026-12-02 15:19:39 | cached repeat4 predictions S_S
+- 2026-12-02 15:20:01 | cached repeat4 predictions S_S+M
+- 2026-12-02 15:20:23 | cached repeat4 predictions Pre_S
+- 2026-12-02 15:20:55 | cached repeat4 predictions Pre_S+M
+- 2026-12-02 15:21:17 | cached repeat4 predictions On+1_S
+- 2026-12-02 15:21:42 | cached repeat4 predictions On+1_S+M
+- 2026-12-02 15:22:04 | cached repeat4 predictions p25_S
+- 2026-12-02 15:22:34 | cached repeat4 predictions p25_S+M
+- 2026-12-02 15:22:56 | cached repeat4 predictions p50_S
+- 2026-12-02 15:23:29 | cached repeat4 predictions p50_S+M
+- 2026-12-02 15:23:51 | cached repeat4 predictions p75_S
+- 2026-12-02 15:24:20 | cached repeat4 predictions p75_S+M
+- 2026-12-02 15:24:43 | cached repeat4 predictions p100_S
+- 2026-12-02 15:25:11 | cached repeat4 predictions p100_S+M
+- 2026-12-02 15:25:32 | cached negative-control prediction repeat 1/20
+- 2026-12-02 15:25:47 | cached negative-control prediction repeat 2/20
+- 2026-12-02 15:26:06 | cached negative-control prediction repeat 3/20
+- 2026-12-02 15:26:22 | cached negative-control prediction repeat 4/20
+- 2026-12-02 15:26:39 | cached negative-control prediction repeat 5/20
+- 2026-12-02 15:26:57 | cached negative-control prediction repeat 6/20
+- 2026-12-02 15:27:14 | cached negative-control prediction repeat 7/20
+- 2026-12-02 15:27:27 | cached negative-control prediction repeat 8/20
+- 2026-12-02 15:27:39 | cached negative-control prediction repeat 9/20
+- 2026-12-02 15:27:53 | cached negative-control prediction repeat 10/20
+- 2026-12-02 15:28:07 | cached negative-control prediction repeat 11/20
+- 2026-12-02 15:28:21 | cached negative-control prediction repeat 12/20
+- 2026-12-02 15:28:38 | cached negative-control prediction repeat 13/20
+- 2026-12-02 15:28:54 | cached negative-control prediction repeat 14/20
+- 2026-12-02 15:29:08 | cached negative-control prediction repeat 15/20
+- 2026-12-02 15:29:22 | cached negative-control prediction repeat 16/20
+- 2026-12-02 15:29:38 | cached negative-control prediction repeat 17/20
+- 2026-12-02 15:29:51 | cached negative-control prediction repeat 18/20
+- 2026-12-02 15:30:07 | cached negative-control prediction repeat 19/20
+- 2026-12-02 15:30:23 | cached negative-control prediction repeat 20/20
+- 2026-12-02 15:30:23 | evaluation complete; summary and all per-clip outputs written
+- 2026-12-02 15:33:31 | LOSO cat/tren/p50 selected C s1: {"C": 10.0, "edge_extension": null, "inner_scores": {"0.01": 0.1875, "0.1": 0.1875, "1.0": 0.1875, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:33:31 | LOSO cat/tren/p50 selected C s2: {"C": 0.001, "edge_extension": 0.001, "inner_scores": {"0.001": 0.1625, "0.01": 0.15, "0.1": 0.1375, "1.0": 0.1375, "10.0": 0.1375, "100.0": 0.1375}}
+- 2026-12-02 15:33:31 | LOSO cat/tren/p50 selected C s3: {"C": 1.0, "edge_extension": null, "inner_scores": {"0.01": 0.175, "0.1": 0.1875, "1.0": 0.2, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:33:41 | evaluation complete; summary and all per-clip outputs written
+- 2026-12-02 15:36:01 | LOSO cat/tren/p50 selected C s1: {"C": 10.0, "edge_extension": null, "inner_scores": {"0.01": 0.1875, "0.1": 0.1875, "1.0": 0.1875, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:36:01 | LOSO cat/tren/p50 selected C s2: {"C": 0.001, "edge_extension": 0.001, "inner_scores": {"0.001": 0.1625, "0.01": 0.15, "0.1": 0.1375, "1.0": 0.1375, "10.0": 0.1375, "100.0": 0.1375}}
+- 2026-12-02 15:36:01 | LOSO cat/tren/p50 selected C s3: {"C": 1.0, "edge_extension": null, "inner_scores": {"0.01": 0.175, "0.1": 0.1875, "1.0": 0.2, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:36:11 | evaluation complete; summary and all per-clip outputs written
+- 2026-12-02 15:37:55 | LOSO cat/tren/p50 selected C s1: {"C": 10.0, "edge_extension": null, "inner_scores": {"0.01": 0.1875, "0.1": 0.1875, "1.0": 0.1875, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:37:55 | LOSO cat/tren/p50 selected C s2: {"C": 0.001, "edge_extension": 0.001, "inner_scores": {"0.001": 0.1625, "0.01": 0.15, "0.1": 0.1375, "1.0": 0.1375, "10.0": 0.1375, "100.0": 0.1375}}
+- 2026-12-02 15:37:55 | LOSO cat/tren/p50 selected C s3: {"C": 1.0, "edge_extension": null, "inner_scores": {"0.01": 0.175, "0.1": 0.1875, "1.0": 0.2, "10.0": 0.2, "100.0": 0.2}}
+- 2026-12-02 15:38:04 | evaluation complete; summary and all per-clip outputs written

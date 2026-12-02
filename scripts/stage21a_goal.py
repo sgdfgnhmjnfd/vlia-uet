@@ -5,7 +5,6 @@ import argparse
 import csv
 import json
 import os
-import shutil
 import sys
 import time
 from pathlib import Path
@@ -34,6 +33,7 @@ WINDOWS = ("S", "Pre", "On+0.5", "On+1", "On+2", "p25", "p50", "p75", "p100")
 READERS = ("siglip", "videomae", "cat")
 VIEWS = ("tren", "ego", "tren+ego")
 GOALS = tuple(f"G{i:02d}" for i in range(1, 11))
+TOUCH_DISAMBIGUATED = frozenset(("G01", "G02", "G06", "G09", "G10"))
 GOAL_GROUP = {
     "G01": "drawer", "G02": "drawer",
     "G03": "bowl", "G04": "bowl", "G05": "bowl",
@@ -466,7 +466,7 @@ def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         raise ValueError(f"Refusing to write empty result: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -698,15 +698,35 @@ def cmd_eval(_args: argparse.Namespace) -> int:
         lo, hi = ci(values, level)
         paired_rows.append({
             "reader": reader, "view": view, "window": window, "comparison": comparison,
-            "mean_difference": float(np.mean(values)), "ci95_low": lo, "ci95_high": hi,
+            "mean_difference": float(np.mean(values)), "ci_level": level,
+            "ci_low": lo, "ci_high": hi,
         })
     paired_rows.extend([
         {"reader": "cat", "view": "tren", "window": "p50", "comparison": "H1 S+M_minus_S",
-         "mean_difference": float(np.mean(h1_dist)), "ci95_low": h1_ci[0], "ci95_high": h1_ci[1]},
+         "mean_difference": float(np.mean(h1_dist)), "ci_level": .95,
+         "ci_low": h1_ci[0], "ci_high": h1_ci[1]},
         {"reader": "cat", "view": "tren", "window": "On+1_vs_Pre", "comparison": "H2 On+1_minus_Pre",
-         "mean_difference": float(np.mean(h2_dist)), "ci95_low": h2_ci[0], "ci95_high": h2_ci[1]},
+         "mean_difference": float(np.mean(h2_dist)), "ci_level": .975,
+         "ci_low": h2_ci[0], "ci_high": h2_ci[1]},
     ])
     _write_csv(RES / "paired.csv", paired_rows)
+
+    touch_rows = []
+    for reader in READERS:
+        for view in VIEWS:
+            for mode in ("S", "S+M"):
+                pred = principal[(reader, view, "On+0.5", mode)].argmax(1)
+                for subset, goals in (
+                    ("disambiguated_at_t_on", TOUCH_DISAMBIGUATED),
+                    ("requires_post_t_on", set(GOALS) - TOUCH_DISAMBIGUATED),
+                ):
+                    mask = np.asarray([row["goal"] in goals for row in rows])
+                    touch_rows.append({
+                        "reader": reader, "view": view, "window": "On+0.5", "mode": mode,
+                        "subset": subset, "n": int(mask.sum()),
+                        "accuracy": float(np.mean(pred[mask] == y[mask])),
+                    })
+    _write_csv(RES / "on05_resolvability.csv", touch_rows)
 
     # Negative control: shuffle training labels only, re-select C within each outer fold.
     from stage18_scene_motion import choose_C, fit_predict, bal_acc
@@ -748,7 +768,7 @@ def cmd_eval(_args: argparse.Namespace) -> int:
     _write_csv(RES / "oof_predictions.csv", oof)
     _save_analysis(all_preds, summaries)
     _copy_inventory_outputs()
-    _write_report(summaries, h1_ci, h2_ci, principal, y)
+    _write_report(summaries, h1_ci, h2_ci, principal, y, touch_rows)
     state("evaluation complete; summary and all per-clip outputs written")
     return 0
 
@@ -757,12 +777,13 @@ def _copy_inventory_outputs() -> None:
     for name in ("geometry.csv", "alignment_tren_ego.csv"):
         source = WORK / name
         if source.is_file():
-            shutil.copyfile(source, RES / name)
+            (RES / name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
 
 
 def _write_report(
     summaries: list[dict[str, Any]], h1_ci: tuple[float, float], h2_ci: tuple[float, float],
     principal: dict[tuple[str, str, str, str], np.ndarray], y: np.ndarray,
+    touch_rows: list[dict[str, Any]],
 ) -> None:
     by_key = {(r["reader"], r["view"], r["window"], r["mode"], r["split"]): r for r in summaries}
     r0 = by_key[("cat", "tren", "S", "S", "LOSO")]["accuracy"]
@@ -801,6 +822,34 @@ def _write_report(
         f"95% paired CI [{h1_ci[0]:+.3f}, {h1_ci[1]:+.3f}].",
         f"- **H2:** {'PASS' if h2_ok else 'FAIL'}; On+1 − Pre = {h2_diff:+.3f}, "
         f"97.5% paired CI [{h2_ci[0]:+.3f}, {h2_ci[1]:+.3f}].",
+        "",
+        "## On+0.5 resolvability subgroup",
+        "",
+        "| Reader | View | Mode | Subset | n | Accuracy |",
+        "|---|---|---|---|---:|---:|",
+    ])
+    for row in touch_rows:
+        lines.append(
+            f"| {row['reader']} | {row['view']} | {row['mode']} | {row['subset']} | "
+            f"{row['n']} | {row['accuracy']:.3f} |"
+        )
+    lines.extend([
+        "",
+        "## Secondary repeat-stratified split",
+        "",
+        "Descriptive four-fold split; each test fold contains one repetition per goal/session. It is not the primary inference.",
+        "",
+        "| Window | Mode | Accuracy | 95% clip-bootstrap CI | 6-group accuracy |",
+        "|---|---|---:|---|---:|",
+    ])
+    for row in summaries:
+        if row["split"] != "repeat4":
+            continue
+        lines.append(
+            f"| {row['window']} | {row['mode']} | {row['accuracy']:.3f} | "
+            f"[{row['ci95_low']:.3f}, {row['ci95_high']:.3f}] | {row['group_accuracy']:.3f} |"
+        )
+    lines.extend([
         "",
         "All per-clip predictions, fold-level results, confidence intervals, negative controls, and confusion matrices are in the adjacent CSV files.",
         "The data contain recordings from one person only; any positive conclusion is limited to cross-session performance for that person.",
