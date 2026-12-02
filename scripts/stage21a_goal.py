@@ -129,7 +129,9 @@ def prepare_frame(frame: np.ndarray, row: dict[str, Any], view: str) -> np.ndarr
     )
 
 
-def decode_video(row: dict[str, Any], view: str, data: Path = DATA) -> tuple[np.ndarray, list[np.ndarray]]:
+def decode_video(
+    row: dict[str, Any], view: str, data: Path = DATA
+) -> tuple[np.ndarray, list[np.ndarray], dict[int, np.ndarray], float, float]:
     import cv2
 
     video = data / row["session"] / f"video_{view}" / f"{row['clip_id']}_{view}.mp4"
@@ -142,14 +144,19 @@ def decode_video(row: dict[str, Any], view: str, data: Path = DATA) -> tuple[np.
         cap.release()
         raise ValueError(f"Invalid FPS or frame count for {video}")
     duration = min(row["t_end_s"], max(0.0, (frame_count - 1) / fps))
-    wanted_times = np.arange(0.0, duration + 1e-8, 0.25)
-    if not len(wanted_times) or wanted_times[-1] < duration - 1e-4:
-        wanted_times = np.append(wanted_times, duration)
-    wanted = np.rint(wanted_times * fps).astype(int)
-    wanted = np.clip(wanted, 0, frame_count - 1)
-    # FPS can be below 4; preserve distinct decoded frames and their actual timestamps.
+    sig_times = np.arange(0.0, duration + 1e-8, 0.25)
+    if not len(sig_times) or sig_times[-1] < duration - 1e-4:
+        sig_times = np.append(sig_times, duration)
+    sig_indices = np.clip(np.floor(sig_times * fps + 1e-8).astype(int), 0, frame_count - 1)
+    ends = make_windows(row, duration)
+    vm_indices = {
+        name: np.clip(np.floor(np.linspace(0.0, end, NF) * fps + 1e-8).astype(int), 0, frame_count - 1)
+        for name, end in ends.items()
+    }
+    wanted_set = set(int(i) for i in sig_indices)
+    for indices in vm_indices.values():
+        wanted_set.update(int(i) for i in indices)
     by_index: dict[int, np.ndarray] = {}
-    wanted_set = set(int(i) for i in wanted)
     last_index = max(wanted_set)
     for i in range(last_index + 1):
         ok, frame = cap.read()
@@ -160,10 +167,12 @@ def decode_video(row: dict[str, Any], view: str, data: Path = DATA) -> tuple[np.
     cap.release()
     if not by_index:
         raise ValueError(f"No decodable sampled frames in {video}")
-    indices = sorted(by_index)
-    times = np.asarray([i / fps for i in indices], dtype=np.float32)
-    frames = [by_index[i] for i in indices]
-    return times, frames
+    missing = wanted_set - set(by_index)
+    if missing:
+        raise ValueError(f"Could not decode {len(missing)} requested source frames from {video}")
+    times = np.asarray(sig_indices / fps, dtype=np.float32)
+    frames = [by_index[int(i)] for i in sig_indices]
+    return times, frames, by_index, float(fps), float(duration)
 
 
 def make_windows(row: dict[str, Any], duration: float) -> dict[str, float]:
@@ -192,16 +201,13 @@ def feature_siglip(z: np.ndarray, times: np.ndarray, end_s: float) -> tuple[np.n
     return scene, motion
 
 
-def temporal_sample(frames: list[np.ndarray], times: np.ndarray, end_s: float) -> np.ndarray:
+def temporal_sample(frames_by_index: dict[int, np.ndarray], fps: float, end_s: float) -> np.ndarray:
     import cv2
 
-    chosen = np.flatnonzero(times <= end_s + 1e-8)
-    if not len(chosen):
-        chosen = np.array([0])
-    idx = np.rint(np.linspace(chosen[0], chosen[-1], NF)).astype(int)
+    indices = np.floor(np.linspace(0.0, end_s, NF) * fps + 1e-8).astype(int)
     out = []
-    for i in idx:
-        image = cv2.resize(frames[int(i)], (224, 224), interpolation=cv2.INTER_LINEAR)
+    for i in indices:
+        image = cv2.resize(frames_by_index[int(i)], (224, 224), interpolation=cv2.INTER_LINEAR)
         arr = image.astype(np.float32) / 255.0
         out.append(((arr - MEAN) / STD).transpose(2, 0, 1))
     return np.stack(out).astype(np.float32)
@@ -268,28 +274,25 @@ class Encoders:
 def extract_pair(enc: Encoders, row: dict[str, Any], view: str, data: Path, cache: bool) -> dict[str, np.ndarray]:
     cache_path = FEAT / f"{row['clip_id']}_{view}.npz"
     existing: dict[str, np.ndarray] = {}
+    frames_by_index: dict[int, np.ndarray] = {}
+    fps = 0.0
     if cache and cache_path.exists():
         with np.load(cache_path) as loaded:
             existing = {k: loaded[k] for k in loaded.files}
-    if "times" not in existing or "sig_z" not in existing:
-        times, frames = decode_video(row, view, data)
+    if "sig_times" not in existing or "sig_z" not in existing:
+        times, frames, frames_by_index, fps, duration = decode_video(row, view, data)
         sig_z = enc.siglip(frames)
-        existing.update(times=times, sig_z=sig_z)
+        existing.update(sig_times=times, sig_z=sig_z, duration_s=np.asarray(duration, dtype=np.float32))
         if cache:
             atomic_npz(cache_path, existing)
-    else:
-        times = existing["times"]
-        # Frames are only needed for missing VideoMAE windows.
-        frames = []
-    duration = float(times[-1])
+    duration = float(existing["duration_s"])
     ends = make_windows(row, duration)
-    for name in WINDOWS:
+    missing_windows = [name for name in WINDOWS if f"vm_{WINDOW_NAMES[name]}" not in existing]
+    if missing_windows and not frames_by_index:
+        _, _, frames_by_index, fps, _ = decode_video(row, view, data)
+    for name in missing_windows:
         key = f"vm_{WINDOW_NAMES[name]}"
-        if key in existing:
-            continue
-        if not frames:
-            times, frames = decode_video(row, view, data)
-        clip = temporal_sample(frames, times, ends[name])
+        clip = temporal_sample(frames_by_index, fps, ends[name])
         existing[key] = enc.videomae(clip)
         if cache:
             atomic_npz(cache_path, existing)
@@ -302,7 +305,9 @@ def feature_matrix(rows: list[dict[str, Any]], view: str, reader: str, window: s
     for row in rows:
         arrays = np.load(FEAT / f"{row['clip_id']}_{view}.npz")
         z = arrays["sig_z"]
-        scene, motion = feature_siglip(z, arrays["times"], make_windows(row, float(arrays["times"][-1]))[window])
+        scene, motion = feature_siglip(
+            z, arrays["sig_times"], make_windows(row, float(arrays["duration_s"]))[window]
+        )
         vm_s = arrays["vm_S"]
         vm_v = arrays[vm_key]
         if reader == "siglip":
@@ -470,7 +475,7 @@ def cmd_speed(args: argparse.Namespace) -> int:
         for view in ("tren", "ego"):
             view_started = time.time()
             pair = extract_pair(enc, row, view, args.data, cache=False)
-            pair_times[view] = {"siglip_frames": int(len(pair["times"])),
+            pair_times[view] = {"siglip_frames": int(len(pair["sig_z"])),
                                 "elapsed_seconds": time.time() - view_started}
         samples.append({"clip_id": row["clip_id"], "elapsed_seconds": time.time() - started, "views": pair_times})
         log(f"speed {i}/5 {row['clip_id']} elapsed={time.time() - started:.1f}s")
@@ -494,7 +499,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
     done = 0
     for i, (row, view) in enumerate(pairs, 1):
         path = FEAT / f"{row['clip_id']}_{view}.npz"
-        required = {"times", "sig_z"} | {f"vm_{WINDOW_NAMES[w]}" for w in WINDOWS}
+        required = {"sig_times", "sig_z", "duration_s"} | {f"vm_{WINDOW_NAMES[w]}" for w in WINDOWS}
         if path.exists():
             with np.load(path) as old:
                 if required.issubset(old.files):
