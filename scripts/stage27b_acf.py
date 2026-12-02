@@ -322,9 +322,21 @@ def main():
         else:
             ref = {(r["variant"], int(r["p"])): 100 * float(r["acc"]) for r in csv.DictReader(open(S19_ACC))
                    if r["dataset"] == "own" and r["method"] == "B"}
+            # Stage 19 naming (variant_X): "S" = S token, "S+M" = the window token V itself, "M" = V - S.
+            def own_cell(Xfull):
+                hit = np.zeros(len(Dd["ids"]))
+                for pr_ in Dd["probs"]:
+                    X_ = Xfull[pr_["idx"]].astype(np.float64)
+                    for b in np.unique(pr_["outer"]):
+                        tr, te = np.where(pr_["outer"] != b)[0], np.where(pr_["outer"] == b)[0]
+                        p_ = branch("own", X_, pr_["y"], pr_["inner"], tr, te, pr_["k"])[0]
+                        hit[pr_["idx"][te]] = p_.argmax(1) == pr_["y"][te]
+                return 100 * hit.mean()
+            vmF = Dd["feats"]["videomae"]
+            G0_all.append({"cell": "own videomae S", "ref": ref[("S", 0)], "new": own_cell(vmF[:, 0])})
             for p, j in ((25, 0), (50, 1), (100, 2)):
-                G0_all.append({"cell": f"own videomae M{p}", "ref": ref[("M", p)], "new": 100 * sc[("videomae", j)]})
-                G0_all.append({"cell": f"own videomae S+M{p}", "ref": ref[("S+M", p)], "new": 100 * sc[("videomae_SM", j)]})
+                G0_all.append({"cell": f"own videomae S+M{p} (= V)", "ref": ref[("S+M", p)], "new": 100 * sc[("videomae", j)]})
+                G0_all.append({"cell": f"own videomae M{p} (= V - S)", "ref": ref[("M", p)], "new": own_cell(vmF[:, j + 1] - vmF[:, 0])})
         # NC
         Rp, _, _, rp = run_dataset(Dd, a.quick, label_perm=True)
         jm = 1
@@ -362,7 +374,7 @@ def main():
             md.append("")
     g0_pass = all(abs(x["new"] - x["ref"]) <= 0.15 for x in G0_all)
     f = lambda h: f"{100 * h[0]:+.1f} pp, 98.33% CI {100 * h[1][0]:+.1f} … {100 * h[1][1]:+.1f} → {'PASS' if (h[0] > 0 and h[1][0] > 0) else 'FAIL'}"
-    md[5:5] = ["## Gates and tests", "",
+    md[4:4] = ["## Gates and tests", "",
                f"- **G0** ({len(G0_all)} cells vs Stage 22 / Stage 19, ±0.15 pp): max |diff| {max(abs(x['new'] - x['ref']) for x in G0_all):.3f} → {'PASS' if g0_pass else 'FAIL'}",
                f"- **H1** donut end-1s, ACF-stack-both − cat_all: {f(tests['H1'])}",
                f"- **H2** donut end-1s, ACF-stack-both − videomae_head: {f(tests['H2'])}",
@@ -370,7 +382,7 @@ def main():
                f"- **NC** permuted labels, ACF-stack: donut {100 * ncs['donut']:.1f}% ({'FLAG' if ncs['donut'] >= 0.4 else 'ok'}), "
                f"own {100 * ncs['own']:.1f}% ({'FLAG' if ncs['own'] >= 0.594 else 'ok'})", ""]
     if not g0_pass:
-        md.insert(5, "**G0 FAIL: results below are not interpreted.**\n")
+        md.insert(4, "**G0 FAIL: results below are not interpreted.**\n")
     md += ["Wording: donut = \"nhận ra bánh được chọn từ cử chỉ chỉ tay (gần xong)\", never \"đoán trước\". One pre-registered round; a FAIL is a result.", ""]
     (out / "summary.md").write_text("\n".join(md))
     (out / "config.json").write_text(json.dumps({"prereg_sha256": sha, "quick": a.quick, "G0": G0_all, "G0_pass": g0_pass,
