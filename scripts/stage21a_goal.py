@@ -561,7 +561,7 @@ def _view_matrix(rows: list[dict[str, Any]], reader: str, view: str, window: str
     if view != "tren+ego":
         return feature_matrix(rows, view, reader, window)
     return np.concatenate(
-        [feature_matrix(rows, reader, side, window) for side in ("tren", "ego")], axis=1
+        [feature_matrix(rows, side, reader, window) for side in ("tren", "ego")], axis=1
     )
 
 
