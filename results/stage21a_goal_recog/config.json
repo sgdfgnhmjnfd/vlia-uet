@@ -1,0 +1,102 @@
+{
+  "stage": "21A",
+  "dataset": {
+    "name": "own_libero_goal_full_2026-12-01",
+    "path": "/home/dhqg/Downloads/full-20261202T053038Z-1-001/full/own_libero_goal_full_2026-12-01/own_libero_goal",
+    "labels": "labels_all.csv",
+    "labels_sha256": "64f923cb4b95f508bb318af29ab2cb2e4675584abdf43a8b76792ad96beb8747",
+    "zip_sha256_expected": "4ecb88fb7bf9c143bf8216f84a42911e882d171d1c17a2967268646fdd1bd8f5",
+    "zip_sha256_observed": "67a4b0bf1e0b5428eab15ed7663d085dfd50950eee416b06d65a239432e94f64",
+    "zip_crc_ok": true,
+    "clips": 120,
+    "views": ["tren", "ego"],
+    "sessions": ["s1", "s2", "s3"],
+    "goals": ["G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08", "G09", "G10"],
+    "goal_groups": {
+      "G01": "drawer",
+      "G02": "drawer",
+      "G03": "bowl",
+      "G04": "bowl",
+      "G05": "bowl",
+      "G06": "cheese",
+      "G07": "bottle",
+      "G08": "bottle",
+      "G09": "plate",
+      "G10": "stove"
+    }
+  },
+  "models": {
+    "siglip": {
+      "id": "google/siglip-so400m-patch14-384",
+      "snapshot": "/media/dhqg/d3/hf_cache/hub/models--google--siglip-so400m-patch14-384/snapshots/9fdffc58afc957d1a03a25b10dba0329ab15c2a3"
+    },
+    "videomae": {
+      "id": "MCG-NJU/videomae-base-finetuned-ssv2",
+      "snapshot": "/media/dhqg/d3/hf_cache/hub/models--MCG-NJU--videomae-base-finetuned-ssv2/snapshots/e3f23b7a9bcc6f6b0bbf44da097c0f94548c6ec5",
+      "source_commit": "4942b23"
+    }
+  },
+  "sources": {
+    "stage18_logreg_and_C_grid": "4942b23",
+    "stage19_videomae_preprocessing_and_bias_restore": "4942b23"
+  },
+  "geometry": {
+    "tren": {
+      "s1": "rotate_180",
+      "s2": "identity",
+      "s2_20_G02": "rotate_90_clockwise",
+      "s3": "rotate_90_clockwise",
+      "s3_26_G03": "identity"
+    },
+    "ego": {
+      "s1": "rotate_90_counterclockwise",
+      "s2": "identity",
+      "s3": "identity",
+      "s3_26_G03": "rotate_90_counterclockwise"
+    },
+    "padding": "square_black_borders_no_crop"
+  },
+  "windows": {
+    "names": ["S", "Pre", "On+0.5", "On+1", "On+2", "p25", "p50", "p75", "p100"],
+    "labels": "timestamps from ego view, unshifted",
+    "siglip_sampling_fps": 4,
+    "videomae_frames": 16,
+    "videomae_resolution": 224,
+    "causal": true
+  },
+  "evaluation": {
+    "primary": {
+      "reader": "cat",
+      "view": "tren",
+      "split": "LOSO"
+    },
+    "outer_split": "leave_one_session_out",
+    "secondary_split": "four within-session and goal repetition folds, sorted by order_idx",
+    "classifier": "Stage18 balanced logistic regression",
+    "C_grid": [0.01, 0.1, 1.0, 10.0, 100.0],
+    "C_selection": "inner leave-one-training-session-out, balanced accuracy, edge extension",
+    "bootstrap": {
+      "unit": "clip",
+      "resamples": 10000,
+      "seed": 0,
+      "paired": true
+    },
+    "negative_control": {
+      "scope": "cat/tren/p50/LOSO",
+      "repetitions": 20,
+      "shuffle": "training labels within each outer fold and reselect C"
+    },
+    "delta": 0.1,
+    "R0_max_accuracy": 0.2
+  },
+  "compute": {
+    "feature_device": "cuda",
+    "classifier_threads": 4,
+    "explicit_user_gpu_authorization": true,
+    "load_limit_1m": 8,
+    "require_no_other_compute_job": true
+  },
+  "feature_cache": "/media/dhqg/d3/vlia_outputs/stage21a/features/<clip_id>_<view>.npz",
+  "results_path": "results/stage21a_goal_recog",
+  "part_b_authorized": false
+}
