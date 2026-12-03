@@ -1,0 +1,47 @@
+% ==============================================================================
+% STAGE 28 AUDIT — CORRECTED TABLE II (tab:readers)
+% Standalone corrected LaTeX fragment. DO NOT auto-overwrite main.tex.
+% Fixes vs Stage 28 draft table:
+%   1. Splits HABIT donut into explicit Robot / Head / Both columns so
+%      single-view Head baselines (47.0, 73.3) are never placed under "Both".
+%   2. Splits three architecturally incompatible end-to-end ACF variants into
+%      separate rows: ACF-e2e (Stage 28), ACF-neural-reg (Stage 27b), and
+%      ACF-unreg (Stage 27).
+%   3. Clarifies provenance, exploratory status, non-significance over VideoMAE,
+%      and scope of Negative Control (ACF-stack p50 only; ACF-e2e NC not run).
+% ==============================================================================
+\begin{table*}[t]
+\centering
+\caption{Comparison of intent readers across benchmarks. LIBERO-Goal (120 clips, 1 actor, 3-session LOSO, chance 10.0\%) and Own tables (81 clips, 4 shared tables A--D, per-table LOPO, chance 44.4\%) report accuracy (\%); HABIT donut (277 gold S7414 episodes, 5-block LOBO, chance 25.0\%; near-completion pointing recognition at \texttt{end-1s}, not early anticipation) reports balanced accuracy (\%). Cells marked \textsuperscript{$\ast$} are exploratory table-completion runs (Stage~28; G0 max $|\Delta|=0.00$\,pp across 43 reference cells; LIBERO-Goal \texttt{ACF-stack} \texttt{p50} train-label permutation NC over 20 repeats: $10.9\pm3.5\%$ ego, $9.8\pm1.5\%$ exo, sample SD; permutation NC was not run for \texttt{ACF-e2e}). \textbf{Bold} denotes the highest point estimate per column only and does \emph{not} indicate statistical superiority: no fusion method significantly outperforms single-branch VideoMAE (all 95\% paired bootstrap CIs cross 0 or are negative), and no positive gain survives BH-FDR ($q<0.05$) across the 45 exploratory comparisons.}
+\label{tab:readers}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l cc cc cc ccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{LIBERO-Goal (ego)}} & \multicolumn{2}{c}{\textbf{LIBERO-Goal (exo)}} & \multicolumn{2}{c}{\textbf{Own tables}} & \multicolumn{3}{c}{\textbf{HABIT donut (\texttt{end-1s})}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+\textbf{Reader} & \texttt{p25} & \texttt{p50} & \texttt{p25} & \texttt{p50} & \texttt{p25} & \texttt{p50} & Robot & Head & Both \\
+\midrule
+SigLIP & 28.3 & 33.3 & 17.5 & 21.7 & 69.1 & 77.8 & 26.3 & 47.0 & --- \\
+VideoMAE & 50.8 & 65.8 & \textbf{29.2} & \textbf{41.7} & 79.0 & 75.3 & \textbf{66.7} & \textbf{73.3} & --- \\
+\midrule
+Concat (\texttt{cat}) & 46.7 & 58.3 & 20.8 & 30.0 & 77.8 & 76.5 & 58.6\textsuperscript{a} & --- & 69.4\textsuperscript{b} \\
+Late fusion & 43.3\textsuperscript{$\ast$} & 58.3\textsuperscript{$\ast$} & 27.5\textsuperscript{$\ast$} & 40.0\textsuperscript{$\ast$} & \textbf{80.2}\textsuperscript{b} & \textbf{79.0}\textsuperscript{b} & 56.0\textsuperscript{$\ast$} & --- & 69.1\textsuperscript{b} \\
+ACF-stack (OOF gate) & 53.3\textsuperscript{$\ast$} & 68.3\textsuperscript{$\ast$} & 22.5\textsuperscript{$\ast$} & 38.3\textsuperscript{$\ast$} & 71.6\textsuperscript{b} & 74.1\textsuperscript{b} & 50.1\textsuperscript{b} & --- & 69.4\textsuperscript{b} \\
+\midrule
+ACF-e2e (causal PCA, no-$T$)\textsuperscript{c} & \textbf{54.2}\textsuperscript{$\ast$} & \textbf{70.0}\textsuperscript{$\ast$} & 26.7\textsuperscript{$\ast$} & 37.5\textsuperscript{$\ast$} & 65.4\textsuperscript{$\ast$} & 71.6\textsuperscript{$\ast$} & --- & --- & --- \\
+ACF-neural-reg (PCA-64)\textsuperscript{d} & --- & --- & --- & --- & --- & --- & --- & --- & \textbf{69.8}\textsuperscript{b} \\
+ACF-unreg (150\,ep, raw)\textsuperscript{e} & --- & --- & --- & --- & --- & --- & 31.2\textsuperscript{a} & --- & 44.8\textsuperscript{a} \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\footnotesize
+\begin{flushleft}
+\textsuperscript{$\ast$}Stage~28 exploratory table completion (existing feature caches; verified G0 $=0.00$\,pp).
+\textsuperscript{a}Stage~27 (\texttt{claude/stage27-acf-donut}: \texttt{results/stage27\_acf\_donut/}).
+\textsuperscript{b}Stage~27b (\texttt{claude/stage27-acf-donut}: \texttt{results/stage27b\_acf/}); single-modality baselines also reproduce Stage~19 (Own VideoMAE), Stage~21A (LIBERO-Goal), and Stage~22 (HABIT donut) identically.
+\textsuperscript{c}Stage~28 \texttt{ACFNet}: per-point model, causal prefix-only PCA ($d\le 64$), discrete token lag only (no duration $T$, no $p_{\text{ratio}}$, no $p_t$), \texttt{F.nll\_loss(log(p))}. Not run on HABIT donut.
+\textsuperscript{d}Stage~27b \texttt{ACF-neural-reg}: per-point model on robot+head views, 4-token train PCA ($d=64$), continuous token distance in seconds, $p_t$ in gate MLP; robot-only variant was not run in Stage~27b.
+\textsuperscript{e}Stage~27 \texttt{ACF-robot} / \texttt{ACF-both}: unregularized raw-feature model trained jointly across \texttt{end-2s}/\texttt{end-1s}/\texttt{end} for 150 fixed epochs.
+HABIT donut \texttt{late\_robot} across all horizons (Stage~28): \texttt{end-2s} $=21.5\%$, \texttt{end-1s} $=56.0\%$, \texttt{end} $=51.6\%$.
+\end{flushleft}
+\end{table*}
