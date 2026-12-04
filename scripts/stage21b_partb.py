@@ -324,13 +324,13 @@ def git_commit_clean(root: Path = ROOT) -> str:
                           check=True).stdout.strip()
 
 
-def jobs_for_stage(stage: str, units: list[dict], kind: str) -> list[tuple[str, dict]]:
-    """Unit-major, condition-interleaved order so a partial run stays paired."""
+def jobs_for_stage(stage: str, units: list[dict], kind: str, skip=()) -> list[tuple[str, dict]]:
+    """Unit-major, condition-interleaved order so a partial run stays paired. skip: conditions deferred by the author."""
     if stage == "B0":
         conds, us = ("T-oracle",), b0_units(units)
     else:
         conds, us = (G1_CONDS if stage == "B1" else R3_CONDS), units
-    conds = tuple(c for c in conds if CONDITIONS[c][0] == kind)
+    conds = tuple(c for c in conds if CONDITIONS[c][0] == kind and c not in skip)
     return [(c, u) for u in us for c in conds]
 
 
@@ -385,7 +385,7 @@ def run(a, rest) -> int:
         assert ck_sha == SHA[kind], f"{kind} checkpoint sha256 mismatch: {ck_sha}"
         assert cfg.env.task == "libero_goal", cfg.env.task
         rmap_sha = rename_map_sha(cfg.rename_map)
-        jobs = jobs_for_stage(a.stage, units, kind)
+        jobs = jobs_for_stage(a.stage, units, kind, a.skip_cond)
         if not jobs:
             raise SystemExit(f"no {a.stage} condition uses a {kind} checkpoint")
         tokens = None
@@ -652,12 +652,12 @@ def gate_g1(y: dict, cidx: np.ndarray, idx: np.ndarray) -> dict:
 
 
 def gate_r3(y: dict, cidx: np.ndarray, idx: np.ndarray) -> dict:
-    conds = R3_CONDS + G1_CONDS
+    conds = tuple(c for c in R3_CONDS + G1_CONDS if c in y)  # No-token may be deferred (DEVIATIONS_B.md)
     s = {c: cluster_scores(y[c], cidx) for c in conds}
     r3a = cluster_contrast(s["E2E-person"], s["E2E-scene"], idx)
     r3b = cluster_contrast(s["E2E-person"], s["T-wrong"], idx)
     desc = {f"{a} - {b}": cluster_contrast(s[a], s[b], idx) for a, b in
-            (("E2E-person", "T-oracle"), ("E2E-scene", "No-token"), ("T-wrong", "No-token"), ("T-oracle", "L-oracle"))}
+            (("E2E-person", "T-oracle"), ("E2E-scene", "No-token"), ("T-wrong", "No-token"), ("T-oracle", "L-oracle")) if a in s and b in s}
     out = {"rates": {c: float(y[c].mean()) for c in conds},
            "R3a": {"rule": "E2E-person - E2E-scene >= 0.10 AND 97.5% cluster CI lower bound > 0", **r3a,
                    "mcnemar_p_unit_level_secondary": mcnemar_exact(y["E2E-person"], y["E2E-scene"]),
@@ -675,8 +675,12 @@ def cmd_analyze(a) -> int:
     recs = [json.loads(p.read_text()) for p in sorted((Path(a.out) / "episodes").glob("*.json"))]
     gate = a.gate
     conds = G1_CONDS if gate == "G1" else R3_CONDS + G1_CONDS
+    if a.skip_cond:
+        assert gate == "R3" and set(a.skip_cond) <= {"No-token"}, "only No-token may be deferred, and only for R3"
+        conds = tuple(c for c in conds if c not in a.skip_cond)
     cidx, idx = cluster_index(units), boot_idx()
-    res = {"prereg_sha256": SHA["prereg"], "bootstrap": {"B": B_BOOT, "seed": BOOT_SEED, "clusters": N_CLIPS}}
+    res = {"prereg_sha256": SHA["prereg"], "bootstrap": {"B": B_BOOT, "seed": BOOT_SEED, "clusters": N_CLIPS},
+           "deferred_conditions": list(a.skip_cond)}
     for mode in ("ITT", "complete_case"):
         y, excl = outcomes(recs, conds, itt=(mode == "ITT"))
         if excl:  # complete case (PREREG §5.3): crashed units dropped from every condition; rates only
@@ -735,10 +739,12 @@ def main() -> int:
     p = sub.add_parser("dry-run"); p.add_argument("--embeddings", default=DEFAULTS["embeddings"])
     p = sub.add_parser("run"); p.add_argument("--stage", choices=("B0", "B1", "B2"), required=True)
     p.add_argument("--out", default=DEFAULTS["out"]); p.add_argument("--embeddings", default=DEFAULTS["embeddings"])
+    p.add_argument("--skip-cond", action="append", default=[], choices=("No-token",))
     p = sub.add_parser("reuse-b0"); p.add_argument("--out", default=DEFAULTS["out"])
     p.add_argument("--embeddings", default=DEFAULTS["embeddings"]); p.add_argument("--rename-map", required=True)
     p = sub.add_parser("analyze"); p.add_argument("--gate", choices=("G1", "R3"), required=True)
     p.add_argument("--out", default=DEFAULTS["out"]); p.add_argument("--results", required=True)
+    p.add_argument("--skip-cond", action="append", default=[], choices=("No-token",))
     sub.add_parser("selftest")
     a, rest = ap.parse_known_args()
     if a.cmd == "run":

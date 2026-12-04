@@ -3,6 +3,7 @@
 #   bash scripts/run_stage21b_partb.sh B0     # 20 T-oracle episodes, timing + S0 projection
 #   bash scripts/run_stage21b_partb.sh B1     # reuse-b0, L-oracle (baseline) + T-oracle/T-wrong (VLIA), Gate G1
 #   bash scripts/run_stage21b_partb.sh B2     # only after G1 PASS and a separate go-ahead: E2E-person/E2E-scene/No-token
+#   PARTB_SKIP=No-token bash scripts/run_stage21b_partb.sh B2   # author decision 2026-12-04: No-token deferred
 set -euo pipefail
 STAGE=${1:?B0|B1|B2}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -24,7 +25,7 @@ rollout() {  # stage checkpoint
   (unset PYTHONPATH; SITEPKG=$($VPY -c 'import site; print(site.getsitepackages()[0])')
    export VLIA_ORACLE_ROOT=/media/dhqg/d3/datasets/libero_oracle/v0 HF_LEROBOT_HOME=/home/dhqg/.cache/huggingface/lerobot
    export PYTHONPATH="$SITEPKG:$REPO"
-   cd /home/dhqg/lerobot && $VPY $REPO/scripts/stage21b_partb.py run --stage $1 --out $OUT --policy.path=$2 \
+   cd /home/dhqg/lerobot && $VPY $REPO/scripts/stage21b_partb.py run --stage $1 --out $OUT ${PARTB_SKIP:+--skip-cond $PARTB_SKIP} --policy.path=$2 \
      --env.type=libero --env.task=libero_goal --eval.n_episodes=1 --eval.batch_size=1 --rename_map "$RENAME") >> $LOG 2>&1
 }
 say "start $STAGE at $(git -C $REPO rev-parse --short HEAD)"
@@ -37,7 +38,7 @@ case $STAGE in
   B2) [ -f $RES/gate_G1/gate_G1.json ] && $APY -c "import json,sys; sys.exit(0 if json.load(open('$RES/gate_G1/gate_G1.json'))['ITT']['G1_pass'] else 1)" \
         || { say "STOP S2: Gate G1 not passed"; exit 2; }
       rollout B2 $VLIA
-      (unset PYTHONPATH; $APY $REPO/scripts/stage21b_partb.py analyze --gate R3 --out $OUT --results $RES/gate_R3) | tee -a $LOG ;;
+      (unset PYTHONPATH; $APY $REPO/scripts/stage21b_partb.py analyze --gate R3 --out $OUT ${PARTB_SKIP:+--skip-cond $PARTB_SKIP} --results $RES/gate_R3) | tee -a $LOG ;;
   *) echo "unknown stage $STAGE"; exit 1 ;;
 esac
 say "end $STAGE"

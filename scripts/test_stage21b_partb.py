@@ -428,3 +428,17 @@ def test_write_state_projection(tmp_path):
     s = (tmp_path / "STATE.md").read_text()
     assert "stage: B2" in s and "E2E-person 1" in s and "20 done, 700 left" in s
     assert P.write_state(tmp_path, "B2", "vlia", "abc", 20, 700, [41.0] * 20) > P.PROJ_LIMIT_H
+
+
+def test_no_token_deferred():
+    units = P.build_units(synthetic_labels(9))
+    jobs = P.jobs_for_stage("B2", units, "vlia", skip=["No-token"])
+    assert {c for c, _ in jobs} == {"E2E-person", "E2E-scene"} and len(jobs) == 2 * P.N_UNITS
+    assert len(P.jobs_for_stage("B2", units, "vlia")) == 3 * P.N_UNITS
+    base = {"L-oracle": .8, "T-oracle": .7, "T-wrong": .1, "No-token": .05, "E2E-person": .5, "E2E-scene": .1}
+    y, cidx = _synthetic_y(units, base, 0)
+    full = P.gate_r3(y, cidx, P.boot_idx())
+    y.pop("No-token")
+    r = P.gate_r3(y, cidx, P.boot_idx())
+    assert "No-token" not in r["rates"] and all("No-token" not in k for k in r["descriptive"])
+    assert r["R3a"] == full["R3a"] and r["R3b"] == full["R3b"]  # R3 never used No-token
