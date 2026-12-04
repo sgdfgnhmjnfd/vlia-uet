@@ -26,3 +26,10 @@ Mapping G01–G10 → task trùng đúng mapping B1. Đã kiểm `units.csv` == 
 - **Trang chấp nhận 3 cặp t = 2, 4, 6.** Câu chữ khác nhau, nhưng cùng vật và cùng luật thành công trong bddl: `(On … wooden_cabinet_1_top_side)` cho t = 2, 4; `(On cream_cheese_1 akita_black_bowl_1)` cho t = 6. Robot chỉ nhận câu rỗng + token npz, không nhận câu nào trong bddl. Hai cặp t = 0, 3 chỉ khác cách gọi cùng một ngăn kéo, nên cũng được chấp nhận.
 - Trong báo cáo dùng câu theo **tên file** bddl (cũng là câu trong npz và câu B1 đã dùng).
 - Chạy launcher ngay khi B2 xong. Nếu load ≥ 8 chỉ do job `stage21c` của Trang thì vẫn chạy. Nếu do job của người khác thì DỪNG và báo. Launcher chờ load < 8 tối đa 5 phút, rồi mới kiểm các tiến trình đang tốn CPU.
+
+## 2026-12-04 19:13–19:14: lần chạy launcher đầu tiên (commit 27b804e) hỏng do lỗi script, không có kết quả
+
+- Tiến trình chờ B2 tự khớp với chính nó (`pgrep -f`), nên support bắt đầu muộn khoảng 15 phút sau khi B2 xong (B2 xong lúc 18:58). Không có rollout nào chạy chồng lên B2.
+- Bước chụp ảnh (3.3): bước kiểm "bếp tắt" dùng nhầm đối tượng (`flat_stove_1_cook_region` thay cho `flat_stove_1`), làm hỏng cả 21 lần chụp. Launcher đã ghi lỗi rồi chạy tiếp.
+- Cả 2 tiến trình rollout hỏng ngay ở bước đọc tham số (`from __future__ import annotations` làm hỏng `parser.wrap` của lerobot; Phần B từng gặp lỗi này và đã sửa ở `abbc73d`). Lỗi xảy ra trước khi tạo env và trước khi ghi bất kỳ file `.attempts` hay episode nào, nên không có kết quả và không có lần chạy nào được tính.
+- Đã sửa cả hai lỗi ở commit kế tiếp. Không đổi giao thức, không đổi `rollout_keys.csv`. Chạy lại launcher.

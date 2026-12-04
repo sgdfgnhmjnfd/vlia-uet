@@ -8,8 +8,6 @@
 Reused results (no rollout): S-oracle = B1 T-oracle of u′, L-support = B1 L-oracle of u′, and S-person / S-scene
 units with S(ĝ) = t = B1 T-oracle of u′. ĝ = G02 -> failure, no rollout. See PREREG_SUPPORT.md §5.
 """
-from __future__ import annotations
-
 import argparse
 import csv
 import io
@@ -187,7 +185,7 @@ def cmd_frames(a) -> int:
                 init_ok = [bool(dom._eval_predicate(s)) for s in dom.parsed_problem["initial_state"]]
                 closed = [bool(dom._eval_predicate(["close", f"wooden_cabinet_1_{x}_region"]))
                           for x in ("top", "middle", "bottom")]
-                stove_off = bool(dom._eval_predicate(["turnoff", "flat_stove_1_cook_region"]))
+                stove_off = bool(dom._eval_predicate(["turnoff", "flat_stove_1"]))
                 goal_now = bool(dom._check_success())
                 raw = dom._get_observations()
                 img = np.concatenate([raw["agentview_image"][::-1, ::-1], raw["robot0_eye_in_hand_image"][::-1, ::-1]],
