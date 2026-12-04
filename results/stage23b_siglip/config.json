@@ -1,0 +1,25 @@
+{
+ "level": 2,
+ "frames_grid_per_video": 32,
+ "n_videos": 492,
+ "frames_total": 19897,
+ "s_per_frame": {
+  "3thr_idle": 3.5205262303352356,
+  "6thr_20vid": 3.389,
+  "4thr_last12": 2.84
+ },
+ "threads": "6 until video 203, then 4",
+ "video_source": "Hugging Face third-party copy, /data/breakfast_video/videos",
+ "siglip": "google/siglip-so400m-patch14-384 snapshot 9fdffc58afc957d1a03a25b10dba0329ab15c2a3",
+ "extraction_copied_from": "code/scripts/score_own_videos.py @1e35290 (lines 85, 111-117, 120-123)",
+ "packages": {
+  "torch": "2.14.1+cpu",
+  "transformers": "5.20.2",
+  "numpy": "2.2.6",
+  "scikit-learn": "1.7.2",
+  "opencv-python-headless": "5.1.0.95",
+  "pillow": "12.3.0"
+ },
+ "prereg_sha256": "ea8b0214d72ec61010771482d6ff00d34f913d8794c0d57f5bf622bd6e753cb6",
+ "extract_period": "29/11 04:58 - 30/11 12:23 with pauses/crashes; partA+partB+table ~8 min"
+}

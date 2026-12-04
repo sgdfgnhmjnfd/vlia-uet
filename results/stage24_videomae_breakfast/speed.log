@@ -1,0 +1,9 @@
+22:43:06 492 videos, 5 to do
+Loading weights:   0%|          | 0/186 [00:00<?, ?it/s]Loading weights: 100%|██████████| 186/186 [00:00<00:00, 26512.85it/s]
+22:43:11 model loaded, q/v bias hand-copied: True
+22:43:20 1/5 P03_cam01_P03_cereals | 1.85 s/clip | ETA 22:43 (+0.0 h)
+22:43:29 2/5 P03_cam01_P03_coffee | 1.84 s/clip | ETA 22:43 (+0.0 h)
+22:43:38 3/5 P03_cam01_P03_friedegg | 1.85 s/clip | ETA 22:43 (+0.0 h)
+22:43:47 4/5 P03_cam01_P03_milk | 1.84 s/clip | ETA 22:43 (+0.0 h)
+22:43:57 5/5 P03_cam01_P03_salat | 1.85 s/clip | ETA 22:43 (+0.0 h)
+22:43:57 extract complete

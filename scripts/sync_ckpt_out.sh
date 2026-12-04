@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/sync_ckpt_out.sh DEST [SRC] [INTERVAL_S]   e.g. DEST=dhqg@100.104.152.61:/media/dhqg/d3/vlia_outputs/train_100k_rented/
+# Usage: scripts/sync_ckpt_out.sh DEST [SRC] [INTERVAL_S]   e.g. DEST=user@LAB_HOST:/media/dhqg/d3/vlia_outputs/train_100k_rented/
 #
 # Every INTERVAL_S seconds (default 1200 = 20 min), copy every COMPLETE checkpoint and every new episode/result file under SRC
 # (default /media/dhqg/d3/vlia_outputs/train_100k) to DEST with rsync -a --partial. DEST may be an ssh/Tailscale host path or a

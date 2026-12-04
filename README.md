@@ -17,6 +17,34 @@ Undergraduate thesis project · VNU University of Engineering and Technology (UE
 
 ---
 
+## Latest work (24/11 – 04/12/2026)
+
+> The system is now called **PreludeVLA** in the thesis and paper (folder and branch names keep `vlia`). A cleaned public release lives at [sgdfgnhmjnfd/PreludeVLA](https://github.com/sgdfgnhmjnfd/PreludeVLA). This repository keeps the full research log: every pre-registration, deviation file and audit. The sections below the table describe the older EgoIntent pipeline (Stages 1–9) and are kept as they were.
+
+The question behind the later stages: does a frozen visual reader recognise *what task the person is doing* from their **motion**, or only from the **scene**? Each stage compares scene-only (`S`), motion (`M`) and both, on held-out people, scenes or sessions.
+
+| Stage | Question | Headline (see file) | Folder |
+|---|---|---|---|
+| 18 | Scene vs motion with per-frame SigLIP on three datasets | Scene alone solves LIBERO-10; own videos need motion; EgoIntent unseen scenes ≈ chance | [`stage18_scene_motion_ego`](results/stage18_scene_motion_ego/bang_3x3.md) |
+| 19 | Does a video model (VideoMAE-SSv2) do better? | Own videos p25 79.0% vs scene 43.2% (chance 44.4); EgoIntent still ≈ chance | [`stage19_temporal`](results/stage19_temporal/bang_so_sanh.md) |
+| 20 | Why EgoIntent fails | Nearest neighbours come from the same video; verbs tied to scenes | [`egointent_audit`](results/egointent_audit/bao_cao_ra_soat.md), [`stage20_data_audit`](results/stage20_data_audit/data_audit_report.md) |
+| 100k | Longer training of SmolVLA + intention token | Trend only | [`train_100k`](results/train_100k) |
+| official recipe | Retrain with the official SmolVLA LIBERO recipe | Baseline with instruction 119/300, intention token with empty instruction 97/300, wrong token 0/300 | [`train_official`](results/train_official/summary.md) |
+| 21A | Our new same-scene LIBERO-Goal human videos: which reader, which camera | Ego VideoMAE p50 65.8% vs scene ≈ 13% (chance 10) | [`stage21a_goal_recog`](results/stage21a_goal_recog/summary.md), dataset in [`data/libero_goal_ego_exo`](data/libero_goal_ego_exo/README.md) |
+| 22 (LIBERO-Goal) | SigLIP vs VideoMAE per camera, plus an independent audit | | [`stage22_goal_recognition`](results/stage22_goal_recognition), [`stage22_goal_recognition_ego_ext`](results/stage22_goal_recognition_ego_ext), [`stage22_audit`](results/stage22_audit/AUDIT_REPORT.md) |
+| 22 (HABIT donut) | Recognise the chosen donut from the pointing gesture (near the end, not in advance) | VideoMAE robot camera end−1 s 66.7%, end 80.9% (chance 25) | [`stage22_habit_supervisor`](results/stage22_habit_supervisor) |
+| 23 / 23b | Breakfast: same action, different dish | Scene is not enough; change over time helps | [`stage23_breakfast`](results/stage23_breakfast), [`stage23b_siglip`](results/stage23b_siglip/bang_so_sanh.md) |
+| 24 / 24c | Fusing SigLIP with I3D / VideoMAE on Breakfast | I3D fusion fails; VideoMAE concat p25 43.1% (exploratory) | [`stage24_fusion_breakfast`](results/stage24_fusion_breakfast), [`stage24_videomae_breakfast`](results/stage24_videomae_breakfast/summary.md) |
+| 25 | HARMONIC (assistive feeding) data audit | Labels and coordinates checked; no model run yet | [`stage25_harmonic`](results/stage25_harmonic) |
+| 26 / 27 / 27b | Learned fusion (ACF) on Breakfast, donut, own videos | A learned gate does not beat simple concatenation on small data | [`stage26_acf_breakfast`](results/stage26_acf_breakfast/summary.md), [`stage27_acf_donut`](results/stage27_acf_donut/summary.md), [`stage27b_acf`](results/stage27b_acf/summary.md) |
+| 28 | Fill every cell of the reader comparison table (exploratory) + audit | All 43 reference cells reproduced exactly | [`stage28_table_fill`](results/stage28_table_fill/summary.md), [`stage28_audit`](results/stage28_audit/STAGE28_AUDIT_REPORT.md) |
+
+Older unmerged stages are also included now: Stage 14b ([`stage14b`](results/stage14b_generate_variants)), Stage 15 supervised early recognition ([`stage15_supervised_early`](results/stage15_supervised_early)), Stage 16 scene vs motion on own videos ([`stage16_scene_motion`](results/stage16_scene_motion)), Stage 17 hand–object ([`stage17_hoi`](results/stage17_hoi)), and the Stage 22 labelling tool (`scripts/habit_label_tool.py`).
+
+Not in the repository: raw videos (own LIBERO-10 tables, LIBERO-Goal), feature caches and checkpoints (on the lab machine), thesis and paper drafts.
+
+---
+
 ## TL;DR
 
 Vision–language–action (VLA) robot policies such as **SmolVLA** only work when someone types an instruction. People who work next to a robot rarely say everything they intend. VLIA adds an **intention module**: from a few frames of a first-person video, it picks out *why* the person is doing the current step, and passes that goal to the policy through an **intention token** in place of the missing instruction.

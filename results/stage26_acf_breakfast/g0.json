@@ -1,0 +1,32 @@
+{
+  "siglip|p10": {
+    "observed": 0.3153399936791055,
+    "reference": 0.315,
+    "pass": true
+  },
+  "siglip|p25": {
+    "observed": 0.409044768159879,
+    "reference": 0.409,
+    "pass": true
+  },
+  "siglip|p50": {
+    "observed": 0.47187086095378883,
+    "reference": 0.472,
+    "pass": true
+  },
+  "cat24c|p10": {
+    "observed": 0.33534611597194675,
+    "reference": 0.335,
+    "pass": true
+  },
+  "cat24c|p25": {
+    "observed": 0.4309176911353739,
+    "reference": 0.431,
+    "pass": true
+  },
+  "cat24c|p50": {
+    "observed": 0.5347452214833608,
+    "reference": 0.535,
+    "pass": true
+  }
+}
