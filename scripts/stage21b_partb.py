@@ -279,6 +279,16 @@ def make_intention_select(inner_select, current: dict, device):
     return select
 
 
+def record_resets(sub, log: list):
+    """Wrap a LiberoEnv.reset: append the init_state_id each reset uses (the episode's start state is log[0])."""
+    inner = sub.reset
+
+    def reset(*a, **kw):
+        log.append(int(sub.init_state_id))
+        return inner(*a, **kw)
+    return reset
+
+
 def episode_name(cond: str, u: dict) -> str:
     return f"{cond}_u{u['unit_index']:03d}_t{u['task_id']}_e{u['init_state_id']}.json"
 
@@ -370,9 +380,11 @@ def run(a, rest) -> int:
         assert sorted(task_envs) == list(range(N_TASKS))
         original = [task_envs[t].envs[0].task_description for t in range(N_TASKS)]
         assert original == CANONICAL, original
+        reset_log: list[int] = []
         for t in range(N_TASKS):
             sub = task_envs[t].envs[0]
             assert len(sub._init_states) == N_INIT and sub._max_episode_steps == MAX_STEPS
+            sub.reset = record_resets(sub, reset_log)
         if kind == "vlia":
             from policies.smolvla.modeling_smolvla import VLIASmolVLAPolicy
             policy = VLIASmolVLAPolicy.from_pretrained(str(ck))
@@ -425,12 +437,13 @@ def run(a, rest) -> int:
             sub.task_description = instr
             assert list(env.call("task_description")) == [instr]
             seed = u["seed"]
+            reset_log.clear()
             set_seed(seed)
             t0 = time.time()
             with torch.no_grad():
                 ret = rollout(env, policy, env_pre, env_post, pre, post, seeds=[seed])
             secs = time.time() - t0
-            assert sub.init_state_id == u["init_state_id"] + 1, "env did not reset to the unit's init state"
+            assert reset_log and reset_log[0] == u["init_state_id"], f"episode started from init state {reset_log}"
             done = ret["done"][0].numpy()
             rec = {"unit_index": u["unit_index"], "condition": cond, "task_id": t, "init_state_id": u["init_state_id"],
                    "seed": seed, "clip_id": u["clip_id"], "instruction": instr, "z_int_task": ztext,
@@ -440,7 +453,7 @@ def run(a, rest) -> int:
                    "checkpoint_sha256": ck_sha, "embeddings_sha256": emb_sha, "units_sha256": units_sha,
                    "git_commit": git_commit, "max_steps": MAX_STEPS, "rename_map_sha256": rmap_sha,
                    "vlia_recipe": os.environ.get("VLIA_RECIPE"), "mujoco_gl": os.environ.get("MUJOCO_GL"),
-                   "stage": a.stage, "crashed": False}
+                   "stage": a.stage, "crashed": False, "reset_init_state_ids": list(reset_log)}
             if "action" in ret:
                 rec["first_actions"] = np.round(ret["action"][0, :3].float().numpy(), 6).tolist()
             tmp = path.with_suffix(".tmp")

@@ -242,6 +242,19 @@ def test_runner_annotations_are_real_types():
     assert "from __future__ import annotations" not in src
 
 
+def test_record_resets_logs_start_state():
+    class Env:
+        init_state_id = 0
+        def reset(self, seed=None):
+            self.init_state_id += 1
+            return "obs"
+    e, log = Env(), []
+    e.init_state_id = 7
+    e.reset = P.record_resets(e, log)
+    assert e.reset(seed=1) == "obs" and e.reset() == "obs"
+    assert log == [7, 8]  # first reset = episode start state; later ones (autoreset) are recorded too
+
+
 def test_jobs_for_stage():
     units = P.build_units(synthetic_labels(4))
     b0 = P.jobs_for_stage("B0", units, "vlia")
