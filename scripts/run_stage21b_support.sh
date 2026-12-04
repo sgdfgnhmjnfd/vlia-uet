@@ -16,7 +16,15 @@ say() { echo "$(date '+%F %T') $*" | tee -a $LOG; }
 # gates (PREREG_SUPPORT §5): no B2 / no GPU job, load < 8, RAM for 2 workers
 if pgrep -f "stage21b_partb.py run" >/dev/null; then say "STOP: a Part B runner is still running"; exit 1; fi
 [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || { say "STOP: GPU busy"; nvidia-smi; exit 1; }
-LOAD=$(cut -d' ' -f1 /proc/loadavg); awk "BEGIN{exit !($LOAD < 8)}" || { say "STOP: load $LOAD >= 8"; exit 1; }
+# load gate (author 2026-12-04): wait up to 5 min for load < 8 (it lags after B2 ends); if still >= 8, go on only
+# when every busy process (> 50% CPU now) is the author's own stage21c job; anything else -> STOP and report.
+for _ in $(seq 30); do LOAD=$(cut -d' ' -f1 /proc/loadavg); awk "BEGIN{exit !($LOAD < 8)}" && break; sleep 10; done
+if ! awk "BEGIN{exit !($LOAD < 8)}"; then
+  BUSY=$(top -bn2 -d1 -w 512 | awk '/^top -/{n++} n==2 && $1 ~ /^[0-9]+$/ && $9+0 > 50 {print $1}')
+  OTHER=""; for P in $BUSY; do ps -o args= -p $P | grep -q stage21c || OTHER="$OTHER $P"; done
+  if [ -n "$OTHER" ]; then say "STOP: load $LOAD >= 8 from other jobs:"; for P in $OTHER; do ps -o pid=,user=,args= -p $P | cut -c1-200 | tee -a $LOG; done; exit 1; fi
+  say "load $LOAD >= 8 but busy processes are only the author's stage21c job (author decision 2026-12-04): continue"
+fi
 AVAIL=$(free -g | awk '/^Mem:/{print $7}'); [ "$AVAIL" -ge 10 ] || { say "STOP: only ${AVAIL} GB RAM available (< 10 GB for 2 workers)"; exit 1; }
 say "start support at $(git -C $REPO rev-parse --short HEAD); load $LOAD; RAM avail ${AVAIL} GB"
 venv() { (unset PYTHONPATH; SITEPKG=$($VPY -c 'import site; print(site.getsitepackages()[0])')

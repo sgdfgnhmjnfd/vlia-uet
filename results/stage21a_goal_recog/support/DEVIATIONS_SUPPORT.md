@@ -20,3 +20,9 @@ Mapping G01–G10 → task trùng đúng mapping B1. Đã kiểm `units.csv` == 
 - Ở cả 5 task, vật và đích **vật lý** trong `(:goal …)` là một: cùng object và region trong cảnh. `(:goal …)` mới là thứ quyết định thành công, và B1 đã chạy với đúng luật thành công này.
 - Nếu Trang xác nhận tiếp tục, thứ duy nhất thay đổi là câu chữ ghi trong báo cáo. Đầu vào của robot (câu rỗng + token npz) và luật thành công không đổi.
 - Không rollout trước khi Trang trả lời.
+
+## 2026-12-04: quyết định của Trang (đã duyệt)
+
+- **Trang chấp nhận 3 cặp t = 2, 4, 6.** Câu chữ khác nhau, nhưng cùng vật và cùng luật thành công trong bddl: `(On … wooden_cabinet_1_top_side)` cho t = 2, 4; `(On cream_cheese_1 akita_black_bowl_1)` cho t = 6. Robot chỉ nhận câu rỗng + token npz, không nhận câu nào trong bddl. Hai cặp t = 0, 3 chỉ khác cách gọi cùng một ngăn kéo, nên cũng được chấp nhận.
+- Trong báo cáo dùng câu theo **tên file** bddl (cũng là câu trong npz và câu B1 đã dùng).
+- Chạy launcher ngay khi B2 xong. Nếu load ≥ 8 chỉ do job `stage21c` của Trang thì vẫn chạy. Nếu do job của người khác thì DỪNG và báo. Launcher chờ load < 8 tối đa 5 phút, rồi mới kiểm các tiến trình đang tốn CPU.
