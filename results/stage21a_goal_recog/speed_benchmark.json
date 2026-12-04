@@ -1,0 +1,78 @@
+{
+  "device": "cuda",
+  "clips": [
+    {
+      "clip_id": "s1_01_G08",
+      "elapsed_seconds": 11.566668033599854,
+      "views": {
+        "tren": {
+          "siglip_frames": 29,
+          "elapsed_seconds": 6.778613090515137
+        },
+        "ego": {
+          "siglip_frames": 29,
+          "elapsed_seconds": 4.7880425453186035
+        }
+      }
+    },
+    {
+      "clip_id": "s1_40_G03",
+      "elapsed_seconds": 10.128000497817993,
+      "views": {
+        "tren": {
+          "siglip_frames": 25,
+          "elapsed_seconds": 5.9597327709198
+        },
+        "ego": {
+          "siglip_frames": 25,
+          "elapsed_seconds": 4.168259382247925
+        }
+      }
+    },
+    {
+      "clip_id": "s2_20_G02",
+      "elapsed_seconds": 18.738564491271973,
+      "views": {
+        "tren": {
+          "siglip_frames": 41,
+          "elapsed_seconds": 9.372048139572144
+        },
+        "ego": {
+          "siglip_frames": 41,
+          "elapsed_seconds": 9.366511106491089
+        }
+      }
+    },
+    {
+      "clip_id": "s3_26_G03",
+      "elapsed_seconds": 10.299324750900269,
+      "views": {
+        "tren": {
+          "siglip_frames": 23,
+          "elapsed_seconds": 5.665539979934692
+        },
+        "ego": {
+          "siglip_frames": 23,
+          "elapsed_seconds": 4.633780479431152
+        }
+      }
+    },
+    {
+      "clip_id": "s3_15_G10",
+      "elapsed_seconds": 14.15040373802185,
+      "views": {
+        "tren": {
+          "siglip_frames": 29,
+          "elapsed_seconds": 7.173455476760864
+        },
+        "ego": {
+          "siglip_frames": 29,
+          "elapsed_seconds": 6.976944446563721
+        }
+      }
+    }
+  ],
+  "total_seconds": 64.88323950767517,
+  "estimated_full_240_video_hours": 0.4325549348195394,
+  "method": "five preregistered clips, both views, nine causal windows; encoder only"
+}
