@@ -1,0 +1,110 @@
+{
+  "prereg_sha256": "c30c23e38fb66c14a2c552fa4b6a77d8cd7698645fd4f15c3c8fc2889f3d89ee",
+  "bootstrap": {
+    "B": 10000,
+    "seed": 0,
+    "clusters": 120
+  },
+  "ITT": {
+    "rates": {
+      "L-oracle": 0.7333333333333333,
+      "T-oracle": 0.7291666666666666,
+      "T-wrong": 0.0
+    },
+    "G1a": {
+      "rule": "point estimate rate(T-oracle) >= 0.5 * rate(L-oracle); CI diagnostic only",
+      "delta_G1a": {
+        "point": 0.3625,
+        "ci975": [
+          0.3020833333333333,
+          0.42083333333333334
+        ],
+        "ci95": [
+          0.30833333333333335,
+          0.41458333333333336
+        ]
+      },
+      "pass": true
+    },
+    "G1b": {
+      "rule": "T-oracle - T-wrong >= 0.20 AND 97.5% 120-clip-cluster CI lower bound > 0",
+      "point": 0.7291666666666666,
+      "ci975": [
+        0.6583333333333333,
+        0.7958333333333333
+      ],
+      "ci95": [
+        0.6666666666666666,
+        0.7875
+      ],
+      "mcnemar_p_unit_level_secondary": 4.176194859519056e-53,
+      "pass": true
+    },
+    "G1_pass": true,
+    "wilson95": {
+      "L-oracle": [
+        0.67403117563904,
+        0.7852836617215657
+      ],
+      "T-oracle": [
+        0.6696622097821726,
+        0.7814505769112795
+      ],
+      "T-wrong": [
+        0.0,
+        0.015753919941558815
+      ]
+    }
+  },
+  "complete_case": {
+    "rates": {
+      "L-oracle": 0.7333333333333333,
+      "T-oracle": 0.7291666666666666,
+      "T-wrong": 0.0
+    },
+    "G1a": {
+      "rule": "point estimate rate(T-oracle) >= 0.5 * rate(L-oracle); CI diagnostic only",
+      "delta_G1a": {
+        "point": 0.3625,
+        "ci975": [
+          0.3020833333333333,
+          0.42083333333333334
+        ],
+        "ci95": [
+          0.30833333333333335,
+          0.41458333333333336
+        ]
+      },
+      "pass": true
+    },
+    "G1b": {
+      "rule": "T-oracle - T-wrong >= 0.20 AND 97.5% 120-clip-cluster CI lower bound > 0",
+      "point": 0.7291666666666666,
+      "ci975": [
+        0.6583333333333333,
+        0.7958333333333333
+      ],
+      "ci95": [
+        0.6666666666666666,
+        0.7875
+      ],
+      "mcnemar_p_unit_level_secondary": 4.176194859519056e-53,
+      "pass": true
+    },
+    "G1_pass": true,
+    "wilson95": {
+      "L-oracle": [
+        0.67403117563904,
+        0.7852836617215657
+      ],
+      "T-oracle": [
+        0.6696622097821726,
+        0.7814505769112795
+      ],
+      "T-wrong": [
+        0.0,
+        0.015753919941558815
+      ]
+    }
+  }
+}
