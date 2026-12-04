@@ -43,3 +43,17 @@ Log đầy đủ nằm trong `stop_s0_checks.md`, do `scripts/stage21b_support_s
   - **2 tiến trình (tối đa theo RAM): khoảng 20–25 phút**, cộng khoảng 2 phút nạp model.
   - Nếu job CPU `stage21c` vẫn còn chạy thì cộng thêm khoảng 30%.
 - Phân tích sau rollout (bootstrap trên CPU) mất vài phút.
+
+## Điều kiện 1 của "ok support" (18:20): 5 cặp câu (chi tiết và `(:goal …)` xem DEVIATIONS_SUPPORT.md)
+
+| t | G | câu trong bddl | câu từ tên file |
+|---:|---|---|---|
+| 0 | G01 | Open the middle layer of the drawer | open the middle drawer of the cabinet |
+| 2 | G08 | Put the wine bottle on the top of the drawer | put the wine bottle on top of the cabinet |
+| 3 | G02 | Open the top layer of the drawer and put the bowl inside | open the top drawer and put the bowl inside |
+| 4 | G05 | Put the bowl on the top of the drawer | put the bowl on top of the cabinet |
+| 6 | G06 | Put the cream cheese on the bowl | put the cream cheese in the bowl |
+
+- Mapping G01–G10 → task trùng B1: units.csv và 480 JSON B1, 0 chỗ khác.
+- t = 2, 4 khác đích ("drawer" so với "cabinet"); t = 6 khác quan hệ ("on" so với "in"). Vì vậy **DỪNG theo điều kiện 1, chờ Trang trả lời.**
+- `(:goal …)` trong bddl chỉ cùng một đích vật lý ở cả 5 task, nên luật thành công không đổi.
