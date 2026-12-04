@@ -45,6 +45,7 @@ N_CLIPS = 120
 SEED0 = 1000
 MAX_STEPS = 300  # lerobot TASK_SUITE_MAX_STEPS["libero_goal"]
 B_BOOT, BOOT_SEED = 10_000, 0
+PROJ_AFTER, PROJ_LIMIT_H = 20, 8.0  # B1/B2: stop if the first 20 episodes project the run past 8 h
 CI975, CI95 = (1.25, 98.75), (2.5, 97.5)
 STOP_HOURS = 8.0  # stop rule S0
 N_EPISODES_TOTAL = 6 * N_UNITS
@@ -293,6 +294,27 @@ def episode_name(cond: str, u: dict) -> str:
     return f"{cond}_u{u['unit_index']:03d}_t{u['task_id']}_e{u['init_state_id']}.json"
 
 
+def write_state(out: Path, stage: str, kind: str, git_commit: str, n_done: int, n_left: int,
+                secs_all: list) -> float:
+    """Write out/STATE.md after each episode; return the projected hours for this run (done + left)."""
+    mean = float(np.mean(secs_all)) if secs_all else 0.0
+    proj_h = mean * (n_done + n_left) / 3600
+    counts = {}
+    for p in (out / "episodes").glob("*.json"):
+        c = p.name.split("_u")[0]
+        counts[c] = counts.get(c, 0) + 1
+    lines = [f"# Stage 21A Part B runner state", "",
+             f"- updated: {time.strftime('%F %T')}", f"- stage: {stage} ({kind} checkpoint)",
+             f"- git_commit: {git_commit}", f"- this run: {n_done} done, {n_left} left",
+             f"- mean {mean:.1f} s/episode; projected run {proj_h:.2f} h; remaining {mean * n_left / 3600:.2f} h",
+             f"- episodes on disk: " + ", ".join(f"{c} {n}" for c, n in sorted(counts.items())),
+             f"- resume: bash scripts/run_stage21b_partb.sh {stage} (finished episodes are skipped)"]
+    tmp = out / "STATE.md.tmp"
+    tmp.write_text("\n".join(lines) + "\n")
+    tmp.replace(out / "STATE.md")
+    return proj_h
+
+
 def git_commit_clean(root: Path = ROOT) -> str:
     dirty = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"],
                            capture_output=True, text=True, check=True).stdout.strip()
@@ -464,6 +486,13 @@ def run(a, rest) -> int:
             secs_all.append(secs)
             print(f"[{n_done}/{len(jobs)}] {cond} u{u['unit_index']} t{t} e{u['init_state_id']} "
                   f"success={rec['success']} {secs:.1f}s (mean {np.mean(secs_all):.1f}s/ep)", flush=True)
+            proj_h = write_state(out, a.stage, kind, git_commit, n_done, sum(1 for c, v in jobs
+                                 if not (ep_dir / episode_name(c, v)).exists()), secs_all)
+            if a.stage != "B0" and n_done == PROJ_AFTER and proj_h > PROJ_LIMIT_H:
+                with dev_log.open("a") as f:
+                    f.write(f"- {time.strftime('%F %T')} STOP: {a.stage} {kind} projection {proj_h:.2f} h "
+                            f"> {PROJ_LIMIT_H} h after {PROJ_AFTER} episodes\n")
+                raise SystemExit(f"STOP: projected {proj_h:.2f} h > {PROJ_LIMIT_H} h; report to the author")
         wall = time.time() - t_start
         for e in task_envs.values():
             e.close()

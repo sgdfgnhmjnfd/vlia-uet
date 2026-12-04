@@ -418,3 +418,13 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def test_write_state_projection(tmp_path):
+    (tmp_path / "episodes").mkdir()
+    (tmp_path / "episodes" / "E2E-person_u000_t0_e0.json").write_text("{}")
+    h = P.write_state(tmp_path, "B2", "vlia", "abc", n_done=20, n_left=700, secs_all=[18.0] * 20)
+    assert abs(h - 18.0 * 720 / 3600) < 1e-9 and h < P.PROJ_LIMIT_H
+    s = (tmp_path / "STATE.md").read_text()
+    assert "stage: B2" in s and "E2E-person 1" in s and "20 done, 700 left" in s
+    assert P.write_state(tmp_path, "B2", "vlia", "abc", 20, 700, [41.0] * 20) > P.PROJ_LIMIT_H
