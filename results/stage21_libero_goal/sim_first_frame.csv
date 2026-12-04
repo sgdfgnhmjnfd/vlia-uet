@@ -1,0 +1,5 @@
+metric,value,ci_lo,ci_hi,n,chance
+first_frame_task_accuracy_5fold,0.07,0.0433,0.1,300,0.1
+between_task_cosine_of_means_min,0.99931,,,,
+between_task_cosine_of_means_max,0.99983,,,,
+within_task_pairwise_cosine_mean,0.98506,,,,

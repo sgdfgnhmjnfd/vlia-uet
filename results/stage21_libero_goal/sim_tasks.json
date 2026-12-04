@@ -1,0 +1,82 @@
+[
+ {
+  "task": 0,
+  "name": "open_the_middle_drawer_of_the_cabinet",
+  "language": "open the middle drawer of the cabinet",
+  "init_states_file": "open_the_middle_drawer_of_the_cabinet.pruned_init",
+  "n_init": 50,
+  "bddl": "open_the_middle_drawer_of_the_cabinet.bddl"
+ },
+ {
+  "task": 1,
+  "name": "put_the_bowl_on_the_stove",
+  "language": "put the bowl on the stove",
+  "init_states_file": "put_the_bowl_on_the_stove.pruned_init",
+  "n_init": 50,
+  "bddl": "put_the_bowl_on_the_stove.bddl"
+ },
+ {
+  "task": 2,
+  "name": "put_the_wine_bottle_on_top_of_the_cabinet",
+  "language": "put the wine bottle on top of the cabinet",
+  "init_states_file": "put_the_wine_bottle_on_top_of_the_cabinet.pruned_init",
+  "n_init": 50,
+  "bddl": "put_the_wine_bottle_on_top_of_the_cabinet.bddl"
+ },
+ {
+  "task": 3,
+  "name": "open_the_top_drawer_and_put_the_bowl_inside",
+  "language": "open the top drawer and put the bowl inside",
+  "init_states_file": "open_the_top_drawer_and_put_the_bowl_inside.pruned_init",
+  "n_init": 50,
+  "bddl": "open_the_top_drawer_and_put_the_bowl_inside.bddl"
+ },
+ {
+  "task": 4,
+  "name": "put_the_bowl_on_top_of_the_cabinet",
+  "language": "put the bowl on top of the cabinet",
+  "init_states_file": "put_the_bowl_on_top_of_the_cabinet.pruned_init",
+  "n_init": 50,
+  "bddl": "put_the_bowl_on_top_of_the_cabinet.bddl"
+ },
+ {
+  "task": 5,
+  "name": "push_the_plate_to_the_front_of_the_stove",
+  "language": "push the plate to the front of the stove",
+  "init_states_file": "push_the_plate_to_the_front_of_the_stove.pruned_init",
+  "n_init": 50,
+  "bddl": "push_the_plate_to_the_front_of_the_stove.bddl"
+ },
+ {
+  "task": 6,
+  "name": "put_the_cream_cheese_in_the_bowl",
+  "language": "put the cream cheese in the bowl",
+  "init_states_file": "put_the_cream_cheese_in_the_bowl.pruned_init",
+  "n_init": 50,
+  "bddl": "put_the_cream_cheese_in_the_bowl.bddl"
+ },
+ {
+  "task": 7,
+  "name": "turn_on_the_stove",
+  "language": "turn on the stove",
+  "init_states_file": "turn_on_the_stove.pruned_init",
+  "n_init": 50,
+  "bddl": "turn_on_the_stove.bddl"
+ },
+ {
+  "task": 8,
+  "name": "put_the_bowl_on_the_plate",
+  "language": "put the bowl on the plate",
+  "init_states_file": "put_the_bowl_on_the_plate.pruned_init",
+  "n_init": 50,
+  "bddl": "put_the_bowl_on_the_plate.bddl"
+ },
+ {
+  "task": 9,
+  "name": "put_the_wine_bottle_on_the_rack",
+  "language": "put the wine bottle on the rack",
+  "init_states_file": "put_the_wine_bottle_on_the_rack.pruned_init",
+  "n_init": 50,
+  "bddl": "put_the_wine_bottle_on_the_rack.bddl"
+ }
+]

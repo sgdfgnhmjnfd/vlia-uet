@@ -81,6 +81,7 @@ from policies.smolvla.modeling_smolvla import (
 
 )
 
+from vlia_data.libero_goal_dataset import GOAL_EPISODES, GOAL_FRAMES, LiberoGoalSubset  # Stage 21
 from vlia_data.libero_oracle_dataset import (
 
     LiberoOracleSubset,
@@ -93,6 +94,7 @@ PRETRAINED = "lerobot/smolvla_base"
 # T1 embedding of the task instruction). Copy of
 # train_matched_oracle_LIBERO7D_FIXED.py; only the intention_only path differs.
 INTENTION_DIM = 1152
+GOAL_TASK_EMBEDDINGS = Path("/media/dhqg/d3/vlia_outputs/stage21/task_embeddings_goal.npz")  # Stage 21
 TASK_EMBEDDINGS = Path(
     "/media/dhqg/d3/vlia_outputs/libero_intention_only_v1/task_embeddings.npz"
 )
@@ -129,6 +131,9 @@ LIBERO_SCHEMA_SOURCE = (
     "smolvla_libero/checkpoints/025000/pretrained_model"
 )
 
+# Stage 21: --suite goal = LIBERO-Goal (all 428 demos); default libero10 = the old runs, unchanged
+EXPECT = {"libero10": (88302, 335), "goal": (GOAL_FRAMES, GOAL_EPISODES)}
+
 RENAME_MAP = {
 
     "observation.images.image":
@@ -159,6 +164,7 @@ def parse_args():
 
     parser = argparse.ArgumentParser()
 
+    parser.add_argument("--suite", choices=("libero10", "goal"), default="libero10")  # Stage 21
     parser.add_argument(
 
         "--condition",
@@ -1426,7 +1432,7 @@ def main():
 
     dataset = (
 
-        LiberoOracleSubset(
+        (LiberoGoalSubset if args.suite == "goal" else LiberoOracleSubset)(
 
             base_dataset=(
 
@@ -1448,7 +1454,7 @@ def main():
 
     )
 
-    if len(dataset) != 88302:
+    if len(dataset) != EXPECT[args.suite][0]:
 
         raise RuntimeError(
 
@@ -1458,7 +1464,7 @@ def main():
 
         )
 
-    if dataset.num_episodes != 335:
+    if dataset.num_episodes != EXPECT[args.suite][1]:
 
         raise RuntimeError(
 
@@ -1471,8 +1477,9 @@ def main():
         )
 
     if args.condition == "intention_only":
-        dataset = TaskIntentionDataset(dataset)
-        print("intention_only: language emptied; z_int from", TASK_EMBEDDINGS)
+        emb_path = GOAL_TASK_EMBEDDINGS if args.suite == "goal" else TASK_EMBEDDINGS
+        dataset = TaskIntentionDataset(dataset, emb_path)
+        print("intention_only: language emptied; z_int from", emb_path)
 
     print(
 
@@ -1846,6 +1853,8 @@ def main():
         "condition":
 
             args.condition,
+
+        "suite": args.suite,  # Stage 21
 
         "dataset":
 

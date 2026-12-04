@@ -81,6 +81,7 @@ from policies.smolvla.modeling_smolvla import (
 
 )
 
+from vlia_data.libero_goal_dataset import GOAL_EPISODES, GOAL_FRAMES, LiberoGoalSubset  # Stage 21
 from vlia_data.libero_oracle_dataset import (
 
     LiberoOracleSubset,
@@ -93,6 +94,9 @@ LIBERO_SCHEMA_SOURCE = (
     "/media/dhqg/d3/lerobot_outputs/"
     "smolvla_libero/checkpoints/025000/pretrained_model"
 )
+
+# Stage 21: --suite goal = LIBERO-Goal (all 428 demos); default libero10 = the old runs, unchanged
+EXPECT = {"libero10": (88302, 335), "goal": (GOAL_FRAMES, GOAL_EPISODES)}
 
 RENAME_MAP = {
 
@@ -124,6 +128,7 @@ def parse_args():
 
     parser = argparse.ArgumentParser()
 
+    parser.add_argument("--suite", choices=("libero10", "goal"), default="libero10")  # Stage 21
     parser.add_argument(
 
         "--condition",
@@ -1387,7 +1392,7 @@ def main():
 
     dataset = (
 
-        LiberoOracleSubset(
+        (LiberoGoalSubset if args.suite == "goal" else LiberoOracleSubset)(
 
             base_dataset=(
 
@@ -1409,7 +1414,7 @@ def main():
 
     )
 
-    if len(dataset) != 88302:
+    if len(dataset) != EXPECT[args.suite][0]:
 
         raise RuntimeError(
 
@@ -1419,7 +1424,7 @@ def main():
 
         )
 
-    if dataset.num_episodes != 335:
+    if dataset.num_episodes != EXPECT[args.suite][1]:
 
         raise RuntimeError(
 
@@ -1803,6 +1808,8 @@ def main():
         "condition":
 
             args.condition,
+
+        "suite": args.suite,  # Stage 21
 
         "dataset":
 
