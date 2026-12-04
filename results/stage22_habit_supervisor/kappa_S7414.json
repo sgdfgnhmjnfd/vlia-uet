@@ -1,0 +1,32 @@
+{
+ "sid": "S7414",
+ "episodes": 306,
+ "unclear_trang": 2,
+ "unclear_hung": 27,
+ "unlabelled_not_unclear": {
+  "trang": 0,
+  "hung": 0
+ },
+ "usable_both": 279,
+ "agree": 277,
+ "agreement": 0.992831541218638,
+ "kappa": 0.9903318028242225,
+ "kappa_ci95_bootstrap": [
+  0.9756467575243519,
+  1.0
+ ],
+ "kappa_5class_unclear_as_class_all_episodes": 0.8855139539395283,
+ "abs_diff_hist": {
+  "0": 277,
+  "1": 1,
+  "2": 0,
+  "3": 1
+ },
+ "gold_n": 277,
+ "gold_k_counts": {
+  "1": 81,
+  "2": 78,
+  "3": 70,
+  "4": 48
+ }
+}
