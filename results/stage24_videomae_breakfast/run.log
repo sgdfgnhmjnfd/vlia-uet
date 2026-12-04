@@ -1,0 +1,80 @@
+00:13:01 split1 siglip p10 bal 0.282
+00:13:04 split1 i3d p10 bal 0.165
+00:13:07 split1 vm p10 bal 0.206
+00:13:11 split1 cat p10 bal 0.300
+00:13:14 split1 siglip p25 bal 0.369
+00:13:18 split1 i3d p25 bal 0.218
+00:13:20 split1 vm p25 bal 0.339
+00:13:23 split1 cat p25 bal 0.356
+00:13:26 split1 siglip p50 bal 0.442
+00:13:29 split1 i3d p50 bal 0.284
+00:13:31 split1 vm p50 bal 0.332
+00:13:35 split1 cat p50 bal 0.544
+00:13:37 split1 siglip p100 bal 0.436
+00:13:40 split1 i3d p100 bal 0.336
+00:13:42 split1 vm p100 bal 0.314
+00:13:45 split1 cat p100 bal 0.469
+00:13:50 split2 siglip p10 bal 0.280
+00:13:54 split2 i3d p10 bal 0.139
+00:13:56 split2 vm p10 bal 0.236
+00:14:01 split2 cat p10 bal 0.336
+00:14:04 split2 siglip p25 bal 0.369
+00:14:07 split2 i3d p25 bal 0.260
+00:14:09 split2 vm p25 bal 0.314
+00:14:13 split2 cat p25 bal 0.433
+00:14:15 split2 siglip p50 bal 0.408
+00:14:19 split2 i3d p50 bal 0.354
+00:14:20 split2 vm p50 bal 0.345
+00:14:23 split2 cat p50 bal 0.528
+00:14:26 split2 siglip p100 bal 0.408
+00:14:29 split2 i3d p100 bal 0.388
+00:14:31 split2 vm p100 bal 0.335
+00:14:34 split2 cat p100 bal 0.492
+00:14:38 split3 siglip p10 bal 0.343
+00:14:41 split3 i3d p10 bal 0.174
+00:14:42 split3 vm p10 bal 0.219
+00:14:47 split3 cat p10 bal 0.342
+00:14:49 split3 siglip p25 bal 0.401
+00:14:52 split3 i3d p25 bal 0.287
+00:14:54 split3 vm p25 bal 0.345
+00:14:58 split3 cat p25 bal 0.423
+00:15:00 split3 siglip p50 bal 0.532
+00:15:04 split3 i3d p50 bal 0.382
+00:15:06 split3 vm p50 bal 0.314
+00:15:10 split3 cat p50 bal 0.524
+00:15:12 split3 siglip p100 bal 0.514
+00:15:16 split3 i3d p100 bal 0.364
+00:15:17 split3 vm p100 bal 0.334
+00:15:20 split3 cat p100 bal 0.490
+00:15:24 split4 siglip p10 bal 0.344
+00:15:28 split4 i3d p10 bal 0.159
+00:15:30 split4 vm p10 bal 0.229
+00:15:33 split4 cat p10 bal 0.360
+00:15:35 split4 siglip p25 bal 0.492
+00:15:38 split4 i3d p25 bal 0.273
+00:15:40 split4 vm p25 bal 0.362
+00:15:43 split4 cat p25 bal 0.509
+00:15:45 split4 siglip p50 bal 0.500
+00:15:48 split4 i3d p50 bal 0.335
+00:15:50 split4 vm p50 bal 0.384
+00:15:54 split4 cat p50 bal 0.547
+00:15:56 split4 siglip p100 bal 0.515
+00:16:00 split4 i3d p100 bal 0.396
+00:16:02 split4 vm p100 bal 0.379
+00:16:05 split4 cat p100 bal 0.539
+# Stage 24c (exploratory): SigLIP + VideoMAE fusion, Breakfast Part A (S+M), 492 videos
+
+Balanced accuracy, chance 0.10, 4 official splits pooled, 95% CI person bootstrap 10,000. PREREG sha256 d0c7dc9a12297557b3f0675dcc9cde3d0b0883d6d4ebae45e5238a0a7edada05.
+
+| row | p10 | p25 | p50 | p100 |
+|---|---|---|---|---|
+| siglip S+M | 0.315 [0.28, 0.36] | 0.409 [0.37, 0.45] | 0.472 [0.43, 0.52] | 0.469 [0.42, 0.51] |
+| i3d S+M | 0.158 [0.13, 0.19] | 0.258 [0.22, 0.30] | 0.337 [0.30, 0.38] | 0.371 [0.33, 0.41] |
+| vm S+M | 0.223 [0.19, 0.25] | 0.340 [0.30, 0.38] | 0.345 [0.30, 0.39] | 0.342 [0.30, 0.38] |
+| cat S+M | 0.335 [0.30, 0.37] | 0.431 [0.39, 0.47] | 0.535 [0.49, 0.58] | 0.496 [0.45, 0.55] |
+
+- G0 reproduce Stage 23b S+M (±0.002): PASS
+- HB-V cat − siglip @p25: +0.022 [-0.010, +0.054] → FAIL
+- (descr.) cat − siglip: p10 +0.020 [-0.025, +0.066], p25 +0.022 [-0.010, +0.054], p50 +0.063 [+0.024, +0.102], p100 +0.027 [-0.013, +0.067]
+- (descr.) vm − siglip: p10 -0.092 [-0.142, -0.043], p25 -0.070 [-0.121, -0.017], p50 -0.127 [-0.181, -0.073], p100 -0.128 [-0.181, -0.074]
+- (descr.) vm − i3d: p10 +0.065 [+0.016, +0.112], p25 +0.081 [+0.032, +0.130], p50 +0.008 [-0.046, +0.063], p100 -0.030 [-0.078, +0.020]

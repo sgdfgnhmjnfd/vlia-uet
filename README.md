@@ -17,6 +17,34 @@ Undergraduate thesis project · VNU University of Engineering and Technology (UE
 
 ---
 
+## Latest work (24/11 – 04/12/2026)
+
+> The system is now called **PreludeVLA** in the thesis and paper (folder and branch names keep `vlia`). A cleaned public release lives at [sgdfgnhmjnfd/PreludeVLA](https://github.com/sgdfgnhmjnfd/PreludeVLA). This repository keeps the full research log: every pre-registration, deviation file and audit. The sections below the table describe the older EgoIntent pipeline (Stages 1–9) and are kept as they were.
+
+The question behind the later stages: does a frozen visual reader recognise *what task the person is doing* from their **motion**, or only from the **scene**? Each stage compares scene-only (`S`), motion (`M`) and both, on held-out people, scenes or sessions.
+
+| Stage | Question | Headline (see file) | Folder |
+|---|---|---|---|
+| 18 | Scene vs motion with per-frame SigLIP on three datasets | Scene alone solves LIBERO-10; own videos need motion; EgoIntent unseen scenes ≈ chance | [`stage18_scene_motion_ego`](results/stage18_scene_motion_ego/bang_3x3.md) |
+| 19 | Does a video model (VideoMAE-SSv2) do better? | Own videos p25 79.0% vs scene 43.2% (chance 44.4); EgoIntent still ≈ chance | [`stage19_temporal`](results/stage19_temporal/bang_so_sanh.md) |
+| 20 | Why EgoIntent fails | Nearest neighbours come from the same video; verbs tied to scenes | [`egointent_audit`](results/egointent_audit/bao_cao_ra_soat.md), [`stage20_data_audit`](results/stage20_data_audit/data_audit_report.md) |
+| 100k | Longer training of SmolVLA + intention token | Trend only | [`train_100k`](results/train_100k) |
+| official recipe | Retrain with the official SmolVLA LIBERO recipe | Baseline with instruction 119/300, intention token with empty instruction 97/300, wrong token 0/300 | [`train_official`](results/train_official/summary.md) |
+| 21A | Our new same-scene LIBERO-Goal human videos: which reader, which camera | Ego VideoMAE p50 65.8% vs scene ≈ 13% (chance 10) | [`stage21a_goal_recog`](results/stage21a_goal_recog/summary.md), dataset in [`data/libero_goal_ego_exo`](data/libero_goal_ego_exo/README.md) |
+| 22 (LIBERO-Goal) | SigLIP vs VideoMAE per camera, plus an independent audit | | [`stage22_goal_recognition`](results/stage22_goal_recognition), [`stage22_goal_recognition_ego_ext`](results/stage22_goal_recognition_ego_ext), [`stage22_audit`](results/stage22_audit/AUDIT_REPORT.md) |
+| 22 (HABIT donut) | Recognise the chosen donut from the pointing gesture (near the end, not in advance) | VideoMAE robot camera end−1 s 66.7%, end 80.9% (chance 25) | [`stage22_habit_supervisor`](results/stage22_habit_supervisor) |
+| 23 / 23b | Breakfast: same action, different dish | Scene is not enough; change over time helps | [`stage23_breakfast`](results/stage23_breakfast), [`stage23b_siglip`](results/stage23b_siglip/bang_so_sanh.md) |
+| 24 / 24c | Fusing SigLIP with I3D / VideoMAE on Breakfast | I3D fusion fails; VideoMAE concat p25 43.1% (exploratory) | [`stage24_fusion_breakfast`](results/stage24_fusion_breakfast), [`stage24_videomae_breakfast`](results/stage24_videomae_breakfast/summary.md) |
+| 25 | HARMONIC (assistive feeding) data audit | Labels and coordinates checked; no model run yet | [`stage25_harmonic`](results/stage25_harmonic) |
+| 26 / 27 / 27b | Learned fusion (ACF) on Breakfast, donut, own videos | A learned gate does not beat simple concatenation on small data | [`stage26_acf_breakfast`](results/stage26_acf_breakfast/summary.md), [`stage27_acf_donut`](results/stage27_acf_donut/summary.md), [`stage27b_acf`](results/stage27b_acf/summary.md) |
+| 28 | Fill every cell of the reader comparison table (exploratory) + audit | All 43 reference cells reproduced exactly | [`stage28_table_fill`](results/stage28_table_fill/summary.md), [`stage28_audit`](results/stage28_audit/STAGE28_AUDIT_REPORT.md) |
+
+Older unmerged stages are also included now: Stage 14b ([`stage14b`](results/stage14b_generate_variants)), Stage 15 supervised early recognition ([`stage15_supervised_early`](results/stage15_supervised_early)), Stage 16 scene vs motion on own videos ([`stage16_scene_motion`](results/stage16_scene_motion)), Stage 17 hand–object ([`stage17_hoi`](results/stage17_hoi)), and the Stage 22 labelling tool (`scripts/habit_label_tool.py`).
+
+Not in the repository: raw videos (own LIBERO-10 tables, LIBERO-Goal), feature caches and checkpoints (on the lab machine), thesis and paper drafts.
+
+---
+
 ## TL;DR
 
 Vision–language–action (VLA) robot policies such as **SmolVLA** only work when someone types an instruction. People who work next to a robot rarely say everything they intend. VLIA adds an **intention module**: from a few frames of a first-person video, it picks out *why* the person is doing the current step, and passes that goal to the policy through an **intention token** in place of the missing instruction.
@@ -112,6 +140,46 @@ Sources: [`ladder_v1`](results/ladder_v1/summary.md), [`locked_test_final_v1`](r
 
 Sources: [`libero_goal_ablation_v1`](results/libero_goal_ablation_v1/summary.md), [`libero_intention_only_v1`](results/libero_intention_only_v1/summary.md). Correct token − empty: +20 points [+12, +28]. The token here is the SigLIP text embedding of the task description; it does not yet come from the video module.
 
+### Supplementary robot measurements (LIBERO-10, 25k checkpoints, 300 units)
+
+Pre-registered in [`results/bosung_2026-11-20/prereg.md`](results/bosung_2026-11-20/prereg.md); every deviation is in [`DEVIATIONS.md`](results/bosung_2026-11-20/DEVIATIONS.md).
+
+**Closed-loop classifier C.** Earlier, the row `E2E-sup-p25` (52/299) was a *built estimate*: on the 298 units where the supervised video classifier C (Stage 15) picked the right task, the `I-only` episode was reused. C was retrained from the raw demo videos (same code, same nested CV; 299/299 predictions equal the old ones) and VLIA was rolled out on all 299 units with the token C chose.
+
+| Row | Success | vs `E2E-sup-p25-CL` (paired, pp, bootstrap 95%) |
+|---|:-:|---|
+| `E2E-sup-p25-CL` (closed loop, new) | **51/299** (17.1%, Wilson 13.2–21.7) | — |
+| `E2E-sup-p25` (built estimate, unchanged) | 52/299 | −0.3 [−3.0, +2.3], McNemar p = 1 |
+| `E2E` (video module F → token) | 35/299 | +5.4 [+3.0, +8.0], 16 / 0 discordant |
+| `I-wrong` | 3/299 | +16.1 [+11.7, +20.4] |
+
+Source: [`c_vong_kin.md`](results/bosung_2026-11-20/c_vong_kin.md). With identical inputs (token, seed, initial state, identical first actions), 15/299 units still end differently from the old run: a 520-step rollout is not bit-reproducible, so this is the replay noise floor.
+
+**Evaluation seed.** The same 25k checkpoints rolled out again with rollout seeds 2000 + e and 3000 + e (training seed unchanged):
+
+| Model | seed 1000 | seed 2000 | seed 3000 | mean ± SD |
+|---|:-:|:-:|:-:|:-:|
+| Baseline, correct instruction | 55 | 60 | 61 | 58.7 ± 3.2 |
+| VLIA, empty instruction + correct token (`I-only`) | 52 | 54 | 66 | 57.3 ± 7.6 |
+
+VLIA − baseline per seed: −1.0, −2.0, +1.7 points (all intervals contain 0). Changing only the rollout seed changes the result of about 88–89 of 300 units for each model, so differences below about ±5 points are within evaluation noise. Source: [`seed_danh_gia.md`](results/bosung_2026-11-20/seed_danh_gia.md).
+
+**VLIA trained to 100k steps.** VLIA `I-only` was trained on to 100,000 steps (resumable, bit-identical loss after each resume) and evaluated on the same 300 units, seed 1000 + e ([`final_100k/summary.md`](results/train_100k/final_100k/summary.md), plan in [`EVAL_PLAN.md`](results/train_100k/EVAL_PLAN.md)). The baseline stays at 25k.
+
+| VLIA row | 100k | 25k | 100k − 25k (paired, pp, bootstrap 95%) |
+|---|:-:|:-:|---|
+| `I-only` (correct token) | **71/300** (Wilson 19.2–28.8%) | 52/300 | +6.3 [+1.3, +11.3] |
+| `I-goal` | 65/300 | 44/300 | +7.0 [+2.3, +12.0] |
+| `I-para` | 61/300 | 52/300 | +3.0 [−1.7, +7.7] |
+| `E2E` (token from video module F) | **60/299** | 35/299 | +8.4 [+3.7, +13.0] |
+| `E2E-gen-p25` | 12/299 | 3/299 | +3.0 [+0.7, +5.7] |
+| `I-wrong` | 8/300 | 3/300 | +1.7 [0.0, +3.7] |
+
+- Rules T1–T5 (correct, paraphrased, goal and video tokens each beat the empty instruction or the wrong token, CI lower bound > 0) pass at 25k and at 100k; for example `I-only` − `empty` = +23.7 [+19.0, +28.7] at 100k.
+- Token vs instruction (VLIA vs baseline 25k on the same units): paraphrased and goal instructions break the baseline (1/300 each) but not the token (+20.0 and +21.3 points at 100k); `E2E` − `L-E2E` is −4.3 [−8.4, −0.3] at 25k and +4.0 [−0.7, +8.7] at 100k ([`token_vs_instruction.csv`](results/train_100k/final_100k/token_vs_instruction.csv), 25k in [`final_25k/`](results/train_100k/final_25k)). `I-only` at 100k − baseline `correct` at 25k: +5.3 [0.0, +10.7].
+- Learning curve (`I-only`, 10 episodes per task): 20 / 24 / 23 / 19 of 100 at 25k / 50k / 75k / 100k, flat on this small set ([`learning_curve.csv`](results/train_100k/final_100k/learning_curve.csv)).
+- The 100k − 25k intervals cover unit sampling only. Replaying the same inputs flips about 5% of units, and the rollout seed moves VLIA 25k between 52 and 66 (above), so the +6 to +8 point gains are of the same size as evaluation noise: a trend, not a settled improvement. One training seed.
+
 ### Predicting what comes next
 
 | Question | Result | Source |
@@ -187,6 +255,8 @@ Stage numbers follow the thesis summary table. Most scripts have a `selftest` co
 | 8 | Improvement attempts, NEXT step, literature baselines | `$PY scripts/run_v3_supplementary.py {gate,stage1,stage2,next}`; `$PY scripts/v3_stage3_mllm.py [--analyze]`; `$PY scripts/run_literature_baselines.py {horizon,next,antgpt,antgpt-analyze,fusion}` | `v3_stage{1,2,3}_*/`, `v3_next_step/`, `lit_baselines_*/` |
 | 9 | Frames vs window; recognition; Qwen re-ranking | `$PY scripts/run_time_horizon.py frames`; `$PY scripts/run_stage9.py {recognition,qwen,antgpt,analyze}` | `stage9{a,b,c,d}_*/` |
 | 10 | Ask Qwen only when F is unsure | `$PY scripts/run_stage10_cascade.py` | `stage10_cascade/` |
+| 100k | VLIA training to 100k steps (resumable chain, `touch PAUSE` stops after the next checkpoint) | `bash scripts/run_train100k_chain.sh vlia`; final eval `bash scripts/run_final_eval_100k.sh …` | `train_100k/` |
+| Bosung | C retrained, closed-loop C row, evaluation seeds 2000/3000 | `bash scripts/run_bosung_c.sh`; `bash scripts/run_sau_train_2026-11-20.sh`; `$PY scripts/analyze_bosung.py` | `bosung_2026-11-20/` |
 
 All result folders are under [`results/`](results). Each has a `summary.md` or `summary.csv`, a `config.json`, and often an `INTERPRETATION.md`.
 
@@ -243,7 +313,8 @@ python scripts/test_stage10_cascade.py
 
 - The locked test has 4 videos, so its intervals are wide and should be read as exploratory.
 - The robot experiment is small (LIBERO-10, 10 episodes per task) and in simulation.
-- The intention token currently comes from the task description, not yet from the intention predicted from video.
+- In most LIBERO rows the intention token comes from the task description; in the `E2E` rows it is predicted from LIBERO demo videos (robot camera), not yet from egocentric human video.
+- LIBERO rollouts are not bit-reproducible run to run, and changing only the rollout seed flips about 30% of units; robot differences of a few points are within this noise. Only one training seed is reported.
 - EgoIntent comes from Ego4D, so encoders pre-trained on Ego4D (LaViLa, EgoVLP) could have seen the same footage; we do not use them ([`stage9d_feasibility`](results/stage9d_feasibility/FEASIBILITY.md)).
 
 ## Citation

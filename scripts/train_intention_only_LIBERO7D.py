@@ -19,6 +19,7 @@ import numpy as np
 import torch
 
 from torch.utils.data import DataLoader
+from vlia_data.resumable_sampler import ResumableRandomSampler  # 100k: resumable data order
 
 from lerobot.configs import PreTrainedConfig
 from lerobot.configs.types import (
@@ -87,6 +88,47 @@ from vlia_data.libero_oracle_dataset import (
 )
 
 PRETRAINED = "lerobot/smolvla_base"
+
+# --- official recipe R* (Trang 28/11): VLIA_RECIPE=official; default "old" keeps the earlier runs unchanged ---
+import os as _os  # noqa: E402
+RECIPE = _os.environ.get("VLIA_RECIPE", "old")
+assert RECIPE in ("old", "official"), RECIPE
+OFFICIAL_CONFIG = Path(__file__).resolve().parents[1] / "configs/recipe_R_smolvla_libero_config.json"
+OFFICIAL_DECAY_STEPS = 25000  # recipe R scheduler: cosine_decay_with_warmup, num_decay_steps
+EXPECT_DATA = {"old": (88302, 335), "official": (273465, 1693)}
+
+
+class FullDataset(torch.utils.data.Dataset):
+    """Recipe R*: the whole lerobot/libero (1,693 episodes, 40 tasks), no oracle subset, no phase padding."""
+
+    def __init__(self, base_dataset, **_):
+        self.base_dataset = base_dataset
+
+    @property
+    def num_episodes(self):
+        return self.base_dataset.num_episodes
+
+    def __len__(self):
+        return len(self.base_dataset)
+
+    def __getitem__(self, i):
+        return self.base_dataset[i]
+
+    def __getattr__(self, name):
+        if name == "base_dataset":
+            raise AttributeError(name)
+        return getattr(object.__getattribute__(self, "base_dataset"), name)
+
+
+def lerobot_cosine_lambda(step, warmup, decay, alpha):
+    """Exact copy of lerobot CosineDecayWithWarmupSchedulerConfig.lr_lambda (optim/schedulers.py)."""
+    if step < warmup:
+        if step <= 0:
+            return 1 / (warmup + 1)
+        frac = 1 - step / warmup
+        return (1 / (warmup + 1) - 1) * frac + 1
+    s = min(step, decay)
+    return (1 - alpha) * 0.5 * (1 + math.cos(math.pi * s / decay)) + alpha
 
 # prereg v3 Stage 4: intention-only condition (empty language, z_int = so400m
 # T1 embedding of the task instruction). Copy of
@@ -410,7 +452,7 @@ def build_base_config():
     # treats an absolute local path as a repo id. Load the local
     # config.json explicitly instead.
     libero_config_path = (
-        Path(LIBERO_SCHEMA_SOURCE) / "config.json"
+        (OFFICIAL_CONFIG if RECIPE == "official" else Path(LIBERO_SCHEMA_SOURCE) / "config.json")
     )
 
     if not libero_config_path.is_file():
@@ -474,6 +516,10 @@ def build_base_config():
     )
     cfg.chunk_size = 50
     cfg.n_action_steps = 50
+    if RECIPE == "official":  # R*: VLM frozen as in the paper (Trang 28/11)
+        cfg.freeze_vision_encoder = True
+        cfg.train_expert_only = True
+        cfg.train_state_proj = True
 
     action_shape = tuple(
         cfg.output_features[
@@ -486,7 +532,7 @@ def build_base_config():
             f"got {action_shape}"
         )
 
-    if cfg.empty_cameras != 1:
+    if cfg.empty_cameras != (0 if RECIPE == "official" else 1):
         raise RuntimeError(
             "Expected empty_cameras=1 for standard "
             f"LIBERO SmolVLA schema, got {cfg.empty_cameras}"
@@ -732,7 +778,7 @@ def save_checkpoint(
 
         output_dir
 
-        / f"checkpoint_{step:06d}"
+        / (f"{step:06d}" if _os.environ.get("VLIA_FLAT_CKPT") else f"checkpoint_{step:06d}")  # Kaggle pack layout
 
     )
 
@@ -1175,6 +1221,8 @@ def main():
         / f"seed_{args.seed}"
 
     )
+    if _os.environ.get("VLIA_FLAT_CKPT"):  # Kaggle pack: checkpoints directly under --output-root/<step 6 digits>/
+        output_dir = args.output_root
 
     output_dir.mkdir(
 
@@ -1425,7 +1473,7 @@ def main():
 
     dataset = (
 
-        LiberoOracleSubset(
+        (FullDataset if RECIPE == "official" else LiberoOracleSubset)(
 
             base_dataset=(
 
@@ -1447,7 +1495,7 @@ def main():
 
     )
 
-    if len(dataset) != 88302:
+    if len(dataset) != EXPECT_DATA[RECIPE][0]:
 
         raise RuntimeError(
 
@@ -1457,7 +1505,7 @@ def main():
 
         )
 
-    if dataset.num_episodes != 335:
+    if dataset.num_episodes != EXPECT_DATA[RECIPE][1]:
 
         raise RuntimeError(
 
@@ -1513,6 +1561,9 @@ def main():
 
     )
 
+    # 100k: same draws as shuffle=True with this generator; on resume the data order continues (see resumable_sampler.py)
+    train_sampler = ResumableRandomSampler(dataset, loader_generator)
+
     loader = DataLoader(
 
         dataset,
@@ -1523,7 +1574,7 @@ def main():
 
         ),
 
-        shuffle=True,
+        sampler=train_sampler,
 
         num_workers=(
 
@@ -1695,6 +1746,8 @@ def main():
 
         ),
 
+        betas=((0.9, 0.95) if RECIPE == "official" else (0.9, 0.999)),  # R*: betas (0.9, 0.95); old = torch default
+        eps=1e-8,
     )
 
     min_lr_ratio = (
@@ -1733,6 +1786,9 @@ def main():
 
     )
 
+    if RECIPE == "official":  # R*: LeRobot cosine_decay_with_warmup (warmup 1k, decay 25k, min 2.5e-6)
+        scheduler = torch.optim.lr_scheduler.LambdaLR(
+            optimizer, lr_lambda=lambda s: lerobot_cosine_lambda(s, args.warmup_steps, OFFICIAL_DECAY_STEPS, args.min_lr / args.lr))
     n_trainable = sum(
 
         p.numel()
@@ -1842,6 +1898,8 @@ def main():
         "condition":
 
             args.condition,
+
+        "recipe": RECIPE,  # official recipe R* or old
 
         "dataset":
 
@@ -2173,6 +2231,12 @@ def main():
 
     )
 
+    # 100k: continue the data order after a resume (indices only); the epoch counter follows the data
+    if step > 0:
+        _ep_done, _skip = train_sampler.fast_forward(step, len(loader), args.batch_size)
+        epoch = _ep_done
+        print(f"data order: resume at step {step}: replay {_ep_done} finished epochs, skip {_skip} batches of the current epoch")
+
     while step < args.steps:
 
         epoch += 1
@@ -2377,6 +2441,8 @@ def main():
 
             loss.backward()
 
+            if RECIPE == "official":  # R*: grad clip norm 10
+                torch.nn.utils.clip_grad_norm_(trainable_params, 10.0)
             optimizer.step()
 
             scheduler.step()

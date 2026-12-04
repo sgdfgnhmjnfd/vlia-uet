@@ -1,0 +1,53 @@
+{
+ "fps": 10.0,
+ "S7414": {
+  "episodes": 306,
+  "flags": {
+   "no pointing": 0,
+   "no reach": 0,
+   "t_reach <= t_point": 306
+  },
+  "flagged_frac": 1.0,
+  "t_reach_minus_t_point_frames": {
+   "min": 0,
+   "median": 0.0,
+   "max": 0,
+   "eq0": 306
+  },
+  "t_point_values": {
+   "min": 0,
+   "max": 0
+  },
+  "point_end_frames": {
+   "min": 41,
+   "median": 78.0,
+   "max": 175
+  },
+  "rule_gt_10pct": true
+ },
+ "S8789": {
+  "episodes": 208,
+  "flags": {
+   "no pointing": 0,
+   "no reach": 0,
+   "t_reach <= t_point": 208
+  },
+  "flagged_frac": 1.0,
+  "t_reach_minus_t_point_frames": {
+   "min": 0,
+   "median": 0.0,
+   "max": 0,
+   "eq0": 208
+  },
+  "t_point_values": {
+   "min": 0,
+   "max": 0
+  },
+  "point_end_frames": {
+   "min": 171,
+   "median": 289.5,
+   "max": 613
+  },
+  "rule_gt_10pct": true
+ }
+}

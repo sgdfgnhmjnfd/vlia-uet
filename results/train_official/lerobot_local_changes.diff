@@ -1,0 +1,177 @@
+diff --git a/examples/tutorial/smolvla/using_smolvla_example.py b/examples/tutorial/smolvla/using_smolvla_example.py
+index f59603db..841cc201 100644
+--- a/examples/tutorial/smolvla/using_smolvla_example.py
++++ b/examples/tutorial/smolvla/using_smolvla_example.py
+@@ -12,7 +12,7 @@ MAX_STEPS_PER_EPISODE = 20
+ 
+ 
+ def main():
+-    device = torch.device("mps")  # or "cuda" or "cpu"
++    device = torch.device("cuda")  # or "cuda" or "cpu"
+     model_id = "lerobot/smolvla_base"
+ 
+     model = SmolVLAPolicy.from_pretrained(model_id)
+diff --git a/src/lerobot/common/train_utils.py b/src/lerobot/common/train_utils.py
+index 21ee514d..9640654d 100644
+--- a/src/lerobot/common/train_utils.py
++++ b/src/lerobot/common/train_utils.py
+@@ -76,42 +76,39 @@ def save_checkpoint(
+     preprocessor: PolicyProcessorPipeline | None = None,
+     postprocessor: PolicyProcessorPipeline | None = None,
+ ) -> None:
+-    """This function creates the following directory structure:
+-
+-    005000/  #  training step at checkpoint
+-    ├── pretrained_model/
+-    │   ├── config.json  # policy config
+-    │   ├── model.safetensors  # policy weights
+-    │   ├── train_config.json  # train config
+-    │   ├── processor.json  # processor config (if preprocessor provided)
+-    │   └── step_*.safetensors  # processor state files (if any)
+-    └── training_state/
+-        ├── optimizer_param_groups.json  #  optimizer param groups
+-        ├── optimizer_state.safetensors  # optimizer state
+-        ├── rng_state.safetensors  # rng states
+-        ├── scheduler_state.json  # scheduler state
+-        └── training_step.json  # training step
++    """Save a checkpoint every save_freq training steps (default: 1000)."""
++    save_every = getattr(cfg, "save_freq", 1000)
+ 
+-    Args:
+-        cfg (TrainPipelineConfig): The training config used for this run.
+-        step (int): The training step at that checkpoint.
+-        policy (PreTrainedPolicy): The policy to save.
+-        optimizer (Optimizer | None, optional): The optimizer to save the state from. Defaults to None.
+-        scheduler (LRScheduler | None, optional): The scheduler to save the state from. Defaults to None.
+-        preprocessor: The preprocessor/pipeline to save. Defaults to None.
+-        postprocessor: The postprocessor/pipeline to save. Defaults to None.
+-    """
++    if save_every is None:
++        save_every = 1000
++    else:
++        try:
++            save_every = int(save_every)
++        except (TypeError, ValueError):
++            save_every = 1000
++
++    if save_every <= 0:
++        save_every = 1000
++
++    if step == 0 or step % save_every != 0:
++        return
++
++    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+     pretrained_dir = checkpoint_dir / PRETRAINED_MODEL_DIR
++    pretrained_dir.mkdir(parents=True, exist_ok=True)
++
+     policy.save_pretrained(pretrained_dir)
+     cfg.save_pretrained(pretrained_dir)
++
+     if cfg.peft is not None:
+-        # When using PEFT, policy.save_pretrained will only write the adapter weights + config, not the
+-        # policy config which we need for loading the model. In this case we'll write it ourselves.
+         policy.config.save_pretrained(pretrained_dir)
++
+     if preprocessor is not None:
+         preprocessor.save_pretrained(pretrained_dir)
++
+     if postprocessor is not None:
+         postprocessor.save_pretrained(pretrained_dir)
++
+     save_training_state(checkpoint_dir, step, optimizer, scheduler)
+ 
+ 
+diff --git a/src/lerobot/configs/parser.py b/src/lerobot/configs/parser.py
+index 46cff2b4..21da24b5 100644
+--- a/src/lerobot/configs/parser.py
++++ b/src/lerobot/configs/parser.py
+@@ -84,10 +84,18 @@ def get_cli_overrides(field_name: str, args: Sequence[str] | None = None) -> lis
+ def parse_arg(arg_name: str, args: Sequence[str] | None = None) -> str | None:
+     if args is None:
+         args = sys.argv[1:]
++
+     prefix = f"--{arg_name}="
+-    for arg in args:
++
++    for i, arg in enumerate(args):
++        # hỗ trợ --arg=value
+         if arg.startswith(prefix):
+-            return arg[len(prefix) :]
++            return arg[len(prefix):]
++
++        # hỗ trợ --arg value
++        if arg == f"--{arg_name}" and i + 1 < len(args):
++            return args[i + 1]
++
+     return None
+ 
+ 
+diff --git a/src/lerobot/policies/factory.py b/src/lerobot/policies/factory.py
+index a42b38ba..c50c300f 100644
+--- a/src/lerobot/policies/factory.py
++++ b/src/lerobot/policies/factory.py
+@@ -552,7 +552,10 @@ def make_policy(
+             "Instantiating a policy with `use_peft=True` without a checkpoint is not supported since that requires "
+             "the PEFT config parameters to be set. For training with PEFT, see `lerobot_train.py` on how to do that."
+         )
+-
++        print("=" * 80)
++        print("cfg.pretrained_path =", cfg.pretrained_path)
++        print("cfg.use_peft        =", cfg.use_peft)
++        print("=" * 80)
+     if cfg.pretrained_path and not cfg.use_peft:
+         # Load a pretrained policy and override the config if needed (for example, if there are inference-time
+         # hyperparameters that we want to vary).
+diff --git a/src/lerobot/policies/pretrained.py b/src/lerobot/policies/pretrained.py
+index 724f920f..55f2ae2b 100644
+--- a/src/lerobot/policies/pretrained.py
++++ b/src/lerobot/policies/pretrained.py
+@@ -107,9 +107,28 @@ class PreTrainedPolicy(nn.Module, HubMixin, abc.ABC):
+         model_id = str(pretrained_name_or_path)
+         instance = cls(config, **kwargs)
+         if os.path.isdir(model_id):
++            print("=" * 80)
+             print("Loading weights from local directory")
++            print(f"Model directory : {model_id}")
++            print(f"Model file      : {os.path.join(model_id, SAFETENSORS_SINGLE_FILE)}")
++            print(f"Config device   : {config.device}")
++            print("=" * 80)
++
+             model_file = os.path.join(model_id, SAFETENSORS_SINGLE_FILE)
+-            policy = cls._load_as_safetensor(instance, model_file, config.device, strict)
++
++            if not os.path.exists(model_file):
++                raise FileNotFoundError(f"Cannot find checkpoint: {model_file}")
++
++            policy = cls._load_as_safetensor(
++                instance,
++                model_file,
++                config.device,
++                strict,
++            )
++
++            print("=" * 80)
++            print("Checkpoint loaded successfully.")
++            print("=" * 80)
+         else:
+             try:
+                 model_file = hf_hub_download(
+diff --git a/src/lerobot/scripts/lerobot_eval.py b/src/lerobot/scripts/lerobot_eval.py
+index d45483d2..669987eb 100644
+--- a/src/lerobot/scripts/lerobot_eval.py
++++ b/src/lerobot/scripts/lerobot_eval.py
+@@ -184,6 +184,14 @@ def rollout(
+         observation = preprocessor(observation)
+         with torch.inference_mode():
+             action = policy.select_action(observation)
++            if step < 5:
++                print("=" * 60)
++                print("ACTION:", action)
++                print("shape :", action.shape)
++                print("mean  :", action.mean().item())
++                print("std   :", action.std().item())
++                print("min   :", action.min().item())
++                print("max   :", action.max().item())
+         action = postprocessor(action)
+ 
+         action_transition = {ACTION: action}

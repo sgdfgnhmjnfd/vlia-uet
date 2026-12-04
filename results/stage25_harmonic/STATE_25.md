@@ -1,0 +1,7 @@
+# Stage 25 (HARMONIC) — State Log
+
+- 2026-12-02 20:54 | Step 0.1 | Lab machine dhqg-Precision-3680 (32 CPU, 15 GiB RAM, RTX 2000 Ada 16 GB, /media/dhqg/d3 1.4 TB free); HF cache already has google/siglip-so400m-patch14-384 & MCG-NJU/videomae-base-finetuned-ssv2; lerobot env has av 15.1.0, cv2 4.13.0, torch 2.11.0+cu130, transformers 5.5.4 (no gdown/sklearn) | /media/dhqg/d3/hf_cache/hub
+- 2026-12-02 20:57 | Step 0.2 | Downloaded ONLY harmonic_1.0.0_sample.tar.gz (318,222,191 bytes, 303.48 MiB, SHA-256 56184c897e2062c247c25c0153b62e6a377b78c7ca7377178801b52bf5a5b453) | /media/dhqg/d3/harmonic/harmonic_1.0.0_sample.tar.gz
+- 2026-12-02 21:01 | Step 0.3–0.5 | Extracted single sample run harmonic_0.5.0/p122/run/011, inspected YAML/CSV/ffprobe/PyAV/OpenCV/torchvision, listed full Drive archive sizes; STOPPED at STOP A waiting for Trang's approval | /media/dhqg/d3/harmonic/sample/harmonic_0.5.0/p122/run/011
+- 2026-12-02 21:09 | Step 1 (Option 1 text only) | Downloaded harmonic_1.0.0_text.tar.gz (4,567,474,452 bytes, 4.25 GiB, SHA-256 6565540819ad1dd6af1ad16eae16da4622060657c9632d8f4dc20598e1c933e5) | /media/dhqg/d3/harmonic/harmonic_1.0.0_text.tar.gz
+- 2026-12-02 21:24 | Step 2 (text audit) | Extracted to /media/dhqg/d3/harmonic/text/ (7.7 GB, 24 participants, 447/480 runs); proved morsel_perm raw->canonical MEAN+RENORM (447/447) and stated_goal direct canonical indexing (96.0% out-of-sample LOPO on gs=True, 96.8% on non-id perms); wrote 3 Step-2 audit reports; STOPPED waiting for approval | /home/dhqg/vlia-uet/results/stage25_harmonic/

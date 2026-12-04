@@ -1,0 +1,11 @@
+rule,A,B,A_succ,B_succ,diff_pp,ci_lo_pp,ci_hi_pp,A_only,B_only,mcnemar_p,verdict,note
+N1,VLIA I-only,VLIA I-wrong,97,0,32.33333333333333,27.0,37.666666666666664,97,0,1.262177448353619e-29,PASS,primary: CI lower > 0
+N2,baseline correct,old recipe baseline 25k correct,119,55,21.333333333333336,15.333333333333332,27.333333333333332,82,18,6.147806615047977e-11,PASS,primary: CI lower > 0
+N3,VLIA I-only,baseline correct,97,119,-7.333333333333336,-13.0,-1.6666666666666663,26,48,0.014079981429530057,B higher,"descriptive, |diff| < 5 pp = tie"
+N3,VLIA I-para,baseline L-para,85,13,24.0,18.666666666666668,29.333333333333332,77,5,1.2046380153120002e-17,A higher,"descriptive, |diff| < 5 pp = tie"
+N3,VLIA I-goal,baseline L-goal,76,17,19.666666666666668,14.000000000000002,25.33333333333333,74,15,1.5342060632791784e-10,A higher,"descriptive, |diff| < 5 pp = tie"
+N3,VLIA I-only,baseline empty,97,0,32.33333333333333,27.0,37.666666666666664,97,0,1.262177448353619e-29,A higher,"descriptive, |diff| < 5 pp = tie"
+N3,VLIA I-only,old recipe VLIA 25k I-only,97,52,14.999999999999996,9.333333333333332,20.666666666666668,65,20,1.029887431251981e-06,A higher,"descriptive, |diff| < 5 pp = tie"
+N3,VLIA I-only,old recipe VLIA 100k I-only,97,71,8.666666666666664,2.3333333333333344,14.999999999999996,60,34,0.009547810466077418,A higher,"descriptive, |diff| < 5 pp = tie"
+N3,baseline correct,official checkpoint lerobot/smolvla_libero (correct),119,145,-8.666666666666668,-15.666666666666668,-1.6666666666666663,47,73,0.022082715809704306,B higher,"descriptive, |diff| < 5 pp = tie"
+N3,VLIA I-only,official checkpoint lerobot/smolvla_libero (correct),97,145,-16.000000000000004,-22.666666666666668,-9.333333333333332,35,83,1.163989456659055e-05,B higher,"descriptive, |diff| < 5 pp = tie"

@@ -1,0 +1,161 @@
+clip_id,session,goal,order_idx,file_front,file_chest,t_gaze_s,t_on_s,t_disamb_s,t_end_s,valid,notes,tay_nghi_s,cat_tu_s,support_goal,support_action,support_chay_duoc_libero,support_tu_s
+s1_01_G08,s1,G08,1,IMG_6999.MOV@312.0-325.6s,IMG_2240.MOV,,4.0,5.0,7.0,1,,3.5,2.0,G05,put the bowl on top of the cabinet,co,5.0
+s1_02_G07,s1,G07,2,IMG_6999.MOV@332.0-345.3s,IMG_2241.MOV,,4.0,5.0,7.0,1,,3.5,2.0,G05,put the bowl on top of the cabinet,co,5.0
+s1_03_G06,s1,G06,3,IMG_6999.MOV@370.5-381.4s,IMG_2242.MOV,,3.5,3.5,5.0,1,,3.0,1.5,G03,put the bowl on the plate,co,3.5
+s1_04_G10,s1,G10,4,IMG_6999.MOV@390.5-403.3s,IMG_2243.MOV,,3.5,3.5,6.0,1,,3.0,1.5,G04,put the bowl on the stove,co,3.5
+s1_05_G09,s1,G09,5,IMG_6999.MOV@418.5-430.0s,IMG_2244.MOV,,3.5,3.5,6.0,1,,3.0,2.5,G03,put the bowl on the plate,co,3.5
+s1_06_G01,s1,G01,6,IMG_6999.MOV@469.0-478.9s,IMG_2245.MOV,,2.0,2.0,4.0,1,,1.5,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,2.0
+s1_07_G04,s1,G04,7,IMG_6999.MOV@487.0-496.4s,IMG_2246.MOV,,2.0,3.5,4.5,1,,1.5,2.0,G10,turn on the stove,co,3.5
+s1_08_G03,s1,G03,8,IMG_6999.MOV@503.0-511.5s,IMG_2247.MOV,,1.5,3.0,3.5,1,,1.0,2.0,G06,put the cream cheese in the bowl,co,3.0
+s1_09_G02,s1,G02,9,IMG_6999.MOV@517.5-531.8s,IMG_2248.MOV,,2.0,2.0,8.0,1,,1.5,1.5,ngoai_bo,close the top drawer,khong,2.0
+s1_10_G05,s1,G05,10,IMG_6999.MOV@538.5-548.2s,IMG_2249.MOV,,1.5,3.0,4.0,1,,1.0,1.5,G08,put the wine bottle on top of the cabinet,co,3.0
+s1_11_G07,s1,G07,11,IMG_6999.MOV@558.0-566.6s,IMG_2250.MOV,,2.0,3.0,4.5,1,,1.5,2.0,G05,put the bowl on top of the cabinet,co,3.0
+s1_12_G08,s1,G08,12,IMG_6999.MOV@574.0-582.8s,IMG_2251.MOV,,2.0,3.0,5.0,1,,1.5,2.0,G05,put the bowl on top of the cabinet,co,3.0
+s1_13_G02,s1,G02,13,IMG_6999.MOV@588.5-601.7s,IMG_2252.MOV,,2.5,2.5,9.0,1,,2.0,1.5,ngoai_bo,close the top drawer,khong,2.5
+s1_14_G10,s1,G10,14,IMG_6999.MOV@610.5-620.1s,IMG_2253.MOV,,2.0,2.0,4.5,1,,1.5,1.5,G04,put the bowl on the stove,co,2.0
+s1_15_G06,s1,G06,15,IMG_6999.MOV@627.5-635.3s,IMG_2254.MOV,,2.5,2.5,3.5,1,,2.0,1.5,G03,put the bowl on the plate,co,2.5
+s1_16_G05,s1,G05,16,IMG_6999.MOV@644.5-654.0s,IMG_2255.MOV,,2.0,3.5,4.5,1,,1.5,1.5,G08,put the wine bottle on top of the cabinet,co,3.5
+s1_17_G04,s1,G04,17,IMG_6999.MOV@660.5-670.1s,IMG_2256.MOV,,2.0,3.5,4.5,1,,1.5,1.5,G10,turn on the stove,co,3.5
+s1_18_G09,s1,G09,18,IMG_6999.MOV@679.5-687.9s,IMG_2257.MOV,,1.0,1.0,3.5,1,,0.5,1.5,G03,put the bowl on the plate,co,1.0
+s1_19_G01,s1,G01,19,IMG_6999.MOV@693.5-705.3s,IMG_2258.MOV,,3.5,3.5,6.0,1,,3.0,1.5,G02,open the top drawer and put the bowl inside,co_gan_dung,3.5
+s1_20_G03,s1,G03,20,IMG_6999.MOV@719.5-727.0s,IMG_2259.MOV,,1.0,2.0,3.5,1,,0.5,1.5,G06,put the cream cheese in the bowl,co,2.0
+s1_21_G10,s1,G10,21,IMG_6999.MOV@735.5-746.3s,IMG_2260.MOV,,3.0,3.0,5.5,1,,2.5,1.5,G04,put the bowl on the stove,co,3.0
+s1_22_G03,s1,G03,22,IMG_6999.MOV@751.5-760.2s,IMG_2261.MOV,,1.5,3.0,4.0,1,,1.0,1.5,G06,put the cream cheese in the bowl,co,3.0
+s1_23_G04,s1,G04,23,IMG_6999.MOV@766.5-775.9s,IMG_2262.MOV,,1.5,3.0,4.0,1,,1.0,1.5,G10,turn on the stove,co,3.0
+s1_24_G06,s1,G06,24,IMG_6999.MOV@788.5-796.5s,IMG_2263.MOV,,3.0,3.0,4.0,1,,2.5,1.5,G03,put the bowl on the plate,co,3.0
+s1_25_G05,s1,G05,25,IMG_6999.MOV@803.5-814.8s,IMG_2264.MOV,,4.0,5.0,6.0,1,,3.5,1.5,G08,put the wine bottle on top of the cabinet,co,5.0
+s1_26_G02,s1,G02,26,IMG_6999.MOV@821.5-834.9s,IMG_2265.MOV,,4.0,4.0,8.5,1,,3.5,1.5,ngoai_bo,close the top drawer,khong,4.0
+s1_27_G07,s1,G07,27,IMG_6999.MOV@844.5-853.9s,IMG_2266.MOV,,2.5,3.5,5.0,1,,2.0,1.5,G05,put the bowl on top of the cabinet,co,3.5
+s1_28_G08,s1,G08,28,IMG_6999.MOV@864.5-876.1s,IMG_2267.MOV,,4.0,5.5,7.0,1,,3.5,1.5,G05,put the bowl on top of the cabinet,co,5.5
+s1_29_G01,s1,G01,29,IMG_6999.MOV@891.5-902.1s,IMG_2268.MOV,,4.0,4.0,5.5,1,,3.5,1.5,G02,open the top drawer and put the bowl inside,co_gan_dung,4.0
+s1_30_G09,s1,G09,30,IMG_6999.MOV@914.5-924.0s,IMG_2269.MOV,,3.0,3.0,5.0,1,,2.5,1.5,G03,put the bowl on the plate,co,3.0
+s1_31_G10,s1,G10,31,IMG_6999.MOV@940.5-951.9s,IMG_2270.MOV,,4.0,4.0,6.0,1,,3.5,1.5,G04,put the bowl on the stove,co,4.0
+s1_32_G01,s1,G01,32,IMG_6999.MOV@962.5-974.7s,IMG_2271.MOV,,4.5,4.5,6.5,1,,4.0,1.5,G02,open the top drawer and put the bowl inside,co_gan_dung,4.5
+s1_33_G08,s1,G08,33,IMG_6999.MOV@1001.0-1013.0s,IMG_2273.MOV,,3.0,4.5,6.0,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,4.5
+s1_34_G06,s1,G06,34,IMG_6999.MOV@1019.5-1028.2s,IMG_2274.MOV,,3.0,3.0,4.0,1,,2.5,1.5,G03,put the bowl on the plate,co,3.0
+s1_35_G04,s1,G04,35,IMG_6999.MOV@1034.5-1044.8s,IMG_2275.MOV,,2.5,4.0,5.0,1,,2.0,1.5,G10,turn on the stove,co,4.0
+s1_36_G02,s1,G02,36,IMG_6999.MOV@1066.0-1078.6s,IMG_2278.MOV,,2.0,2.0,9.0,1,,1.5,2.0,ngoai_bo,close the top drawer,khong,2.0
+s1_37_G09,s1,G09,37,IMG_6999.MOV@1090.5-1100.8s,IMG_2279.MOV,,3.0,3.0,5.5,1,,2.5,1.5,G03,put the bowl on the plate,co,3.0
+s1_38_G07,s1,G07,38,IMG_6999.MOV@1108.5-1120.0s,IMG_2280.MOV,,4.0,5.5,7.5,1,,3.5,1.5,G05,put the bowl on top of the cabinet,co,5.5
+s1_39_G05,s1,G05,39,IMG_6999.MOV@1125.0-1136.0s,IMG_2281.MOV,,2.5,4.5,5.5,1,,2.0,2.0,G08,put the wine bottle on top of the cabinet,co,4.5
+s1_40_G03,s1,G03,40,IMG_6999.MOV@1142.5-1152.0s,IMG_2282.MOV,,3.0,4.5,6.0,1,,2.5,2.5,G06,put the cream cheese in the bowl,co,4.5
+s2_01_G09,s2,G09,1,IMG_7005.MOV@27.0-37.3s,IMG_2295.MOV,,4.5,4.5,5.5,1,,4.0,2.0,G03,put the bowl on the plate,co,4.5
+s2_02_G07,s2,G07,2,IMG_7005.MOV@48.0-60.1s,IMG_2296.MOV,,4.0,5.0,6.0,1,,3.5,2.0,G05,put the bowl on top of the cabinet,co,5.0
+s2_03_G10,s2,G10,3,IMG_7005.MOV@68.0-79.7s,IMG_2297.MOV,,4.0,4.0,6.0,1,,3.5,2.0,G04,put the bowl on the stove,co,4.0
+s2_04_G04,s2,G04,4,IMG_7005.MOV@84.0-95.6s,IMG_2298.MOV,,3.5,5.0,6.0,1,,3.0,2.0,G10,turn on the stove,co,5.0
+s2_05_G01,s2,G01,5,IMG_7005.MOV@102.0-112.5s,IMG_2299.MOV,,4.0,4.0,5.5,1,,3.5,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,4.0
+s2_06_G06,s2,G06,6,IMG_7005.MOV@123.0-132.1s,IMG_2300.MOV,,3.0,3.0,4.0,1,,2.5,2.0,G03,put the bowl on the plate,co,3.0
+s2_07_G08,s2,G08,7,IMG_7005.MOV@138.0-150.9s,IMG_2301.MOV,,4.5,5.5,7.0,1,,4.0,2.0,G05,put the bowl on top of the cabinet,co,5.5
+s2_08_G03,s2,G03,8,IMG_7005.MOV@157.0-167.3s,IMG_2302.MOV,,3.0,4.5,5.5,1,,2.5,2.0,G06,put the cream cheese in the bowl,co,4.5
+s2_09_G02,s2,G02,9,IMG_7005.MOV@174.0-187.8s,IMG_2303.MOV,,2.5,2.5,9.5,1,,2.0,2.0,ngoai_bo,close the top drawer,khong,2.5
+s2_10_G05,s2,G05,10,IMG_7005.MOV@200.0-211.7s,IMG_2304.MOV,,3.5,5.0,6.0,1,,3.0,2.0,G08,put the wine bottle on top of the cabinet,co,5.0
+s2_11_G08,s2,G08,11,IMG_7005.MOV@220.5-230.9s,IMG_2305.MOV,,2.5,3.5,5.0,1,,2.0,2.5,G05,put the bowl on top of the cabinet,co,3.5
+s2_12_G04,s2,G04,12,IMG_7005.MOV@237.0-248.0s,IMG_2306.MOV,,3.0,4.5,5.5,1,,2.5,2.0,G10,turn on the stove,co,4.5
+s2_13_G05,s2,G05,13,IMG_7005.MOV@257.0-268.8s,IMG_2307.MOV,,2.5,4.0,5.5,1,,2.0,2.0,G08,put the wine bottle on top of the cabinet,co,4.0
+s2_14_G06,s2,G06,14,IMG_7005.MOV@280.0-288.8s,IMG_2308.MOV,,3.5,3.5,4.5,1,,3.0,2.0,G03,put the bowl on the plate,co,3.5
+s2_15_G10,s2,G10,15,IMG_7005.MOV@298.0-308.4s,IMG_2309.MOV,,3.5,3.5,6.0,1,,3.0,2.0,G04,put the bowl on the stove,co,3.5
+s2_16_G03,s2,G03,16,IMG_7005.MOV@314.5-324.4s,IMG_2310.MOV,,3.0,4.0,5.0,1,,2.5,2.5,G06,put the cream cheese in the bowl,co,4.0
+s2_17_G07,s2,G07,17,IMG_7005.MOV@341.5-352.0s,IMG_2311.MOV,,2.5,4.0,5.5,1,,2.0,2.5,G05,put the bowl on top of the cabinet,co,4.0
+s2_18_G09,s2,G09,18,IMG_7005.MOV@361.0-370.4s,IMG_2312.MOV,,3.0,3.0,4.5,1,,2.5,2.0,G03,put the bowl on the plate,co,3.0
+s2_19_G01,s2,G01,19,IMG_7005.MOV@380.0-387.0s,IMG_2313.MOV,,3.0,3.0,4.5,1,"sau khi mo ngan, tay cham bat ~10 s roi dat lai; da cat clip o 9 s",2.5,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,3.0
+s2_20_G02,s2,G02,20,IMG_7012.MOV@980.0-994.0s,IMG_2388.MOV,,3.0,3.0,10.0,1,"quay bu s2_20 luc 18:45 ngay 1/12 (sau buoi s3), camera tren = IMG_7012",2.5,2.0,ngoai_bo,close the top drawer,khong,3.0
+s2_21_G08,s2,G08,21,IMG_7005.MOV@405.0-416.0s,IMG_2314.MOV,,2.5,4.0,5.5,1,,2.0,2.0,G05,put the bowl on top of the cabinet,co,4.0
+s2_22_G02,s2,G02,22,IMG_7005.MOV@427.2-440.1s,IMG_2315.MOV,,2.5,3.5,9.0,1,mo ngan tren xong tay nghi ~1 s roi moi cam bat; ego khop camera tren bang chuyen dong (lech 425.2 s),2.0,2.0,ngoai_bo,close the top drawer,khong,3.5
+s2_23_G06,s2,G06,23,IMG_7005.MOV@447.6-455.4s,IMG_2316.MOV,,2.5,3.5,5.0,1,Drive co 2 ban IMG_2316 giong nhau ve do dai; dung ban tai len 30/11,2.0,2.0,G03,put the bowl on the plate,co,3.5
+s2_24_G03,s2,G03,24,IMG_7005.MOV@465.7-475.0s,IMG_2317.MOV,,2.5,4.0,5.5,1,,2.0,2.0,G06,put the cream cheese in the bowl,co,4.0
+s2_25_G09,s2,G09,25,IMG_7005.MOV@480.0-488.8s,IMG_2318.MOV,,2.0,2.5,5.5,1,,1.5,2.0,G03,put the bowl on the plate,co,2.5
+s2_26_G07,s2,G07,26,IMG_7005.MOV@496.5-505.6s,IMG_2319.MOV,,1.0,1.5,4.5,1,,0.5,2.5,G05,put the bowl on top of the cabinet,co,1.5
+s2_27_G01,s2,G01,27,IMG_7005.MOV@516.0-528.5s,IMG_2320.MOV,,3.5,4.0,7.5,1,,3.0,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,4.0
+s2_28_G04,s2,G04,28,IMG_7005.MOV@537.0-549.3s,IMG_2321.MOV,,2.5,4.0,6.0,1,,2.0,2.0,G10,turn on the stove,co,4.0
+s2_29_G05,s2,G05,29,IMG_7005.MOV@558.5-571.2s,IMG_2322.MOV,,3.5,5.5,7.0,1,,3.0,2.5,G08,put the wine bottle on top of the cabinet,co,5.5
+s2_30_G10,s2,G10,30,IMG_7005.MOV@588.5-599.5s,IMG_2323.MOV,,1.5,2.5,6.5,1,,1.0,2.5,G04,put the bowl on the stove,co,2.5
+s2_31_G05,s2,G05,31,IMG_7005.MOV@605.5-616.6s,IMG_2324.MOV,,3.0,5.5,7.0,1,,2.5,2.5,G08,put the wine bottle on top of the cabinet,co,5.5
+s2_32_G01,s2,G01,32,IMG_7005.MOV@624.5-635.2s,IMG_2325.MOV,,2.0,3.0,6.5,1,,1.5,2.5,G02,open the top drawer and put the bowl inside,co_gan_dung,3.0
+s2_33_G04,s2,G04,33,IMG_7005.MOV@641.0-652.0s,IMG_2326.MOV,,2.5,4.5,6.5,1,,2.0,2.0,G10,turn on the stove,co,4.5
+s2_34_G02,s2,G02,34,IMG_7005.MOV@658.5-672.9s,IMG_2327.MOV,,2.0,3.0,12.0,1,,1.5,2.5,ngoai_bo,close the top drawer,khong,3.0
+s2_35_G03,s2,G03,35,IMG_7005.MOV@686.5-695.1s,IMG_2328.MOV,,1.5,3.5,5.0,1,,1.0,2.5,G06,put the cream cheese in the bowl,co,3.5
+s2_36_G06,s2,G06,36,IMG_7005.MOV@701.5-713.1s,IMG_2329.MOV,,3.0,4.0,5.5,1,,2.5,2.5,G03,put the bowl on the plate,co,4.0
+s2_37_G07,s2,G07,37,IMG_7005.MOV@721.5-732.8s,IMG_2331.MOV,,2.0,4.0,5.5,1,,1.5,2.5,G05,put the bowl on top of the cabinet,co,4.0
+s2_38_G08,s2,G08,38,IMG_7005.MOV@739.5-750.0s,IMG_2332.MOV,,2.0,4.5,6.0,1,,1.5,2.5,G05,put the bowl on top of the cabinet,co,4.5
+s2_39_G10,s2,G10,39,IMG_7005.MOV@758.5-769.9s,IMG_2333.MOV,,2.0,3.0,7.0,1,,1.5,2.5,G04,put the bowl on the stove,co,3.0
+s2_40_G09,s2,G09,40,IMG_7005.MOV@774.0-782.5s,IMG_2334.MOV,,2.5,3.0,5.0,1,,2.0,2.0,G03,put the bowl on the plate,co,3.0
+s3_01_G08,s3,G08,1,IMG_7012.MOV@31.0-44.7s,IMG_2347.MOV,,3.0,4.5,6.0,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,4.5
+s3_02_G04,s3,G04,2,IMG_7012.MOV@54.0-68.4s,IMG_2348.MOV,,4.0,6.0,7.0,1,,3.5,2.0,G10,turn on the stove,co,6.0
+s3_03_G06,s3,G06,3,IMG_7012.MOV@76.0-86.2s,IMG_2349.MOV,,5.0,5.0,6.0,1,,4.5,2.0,G03,put the bowl on the plate,co,5.0
+s3_04_G07,s3,G07,4,IMG_7012.MOV@93.0-105.3s,IMG_2350.MOV,,3.0,4.0,6.5,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,4.0
+s3_05_G10,s3,G10,5,IMG_7012.MOV@115.0-128.5s,IMG_2351.MOV,,4.5,4.5,7.5,1,,4.0,2.0,G04,put the bowl on the stove,co,4.5
+s3_06_G01,s3,G01,6,IMG_7012.MOV@156.0-169.2s,IMG_2352.MOV,,5.5,5.5,7.0,1,,5.0,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,5.5
+s3_07_G03,s3,G03,7,IMG_7012.MOV@178.0-187.3s,IMG_2353.MOV,,2.5,3.5,4.5,1,,2.0,2.0,G06,put the cream cheese in the bowl,co,3.5
+s3_08_G09,s3,G09,8,IMG_7012.MOV@196.0-207.9s,IMG_2354.MOV,,3.5,3.5,6.0,1,,3.0,2.0,G03,put the bowl on the plate,co,3.5
+s3_09_G02,s3,G02,9,IMG_7012.MOV@219.0-235.0s,IMG_2355.MOV,,4.0,4.0,12.0,1,,3.5,2.0,ngoai_bo,close the top drawer,khong,4.0
+s3_10_G05,s3,G05,10,IMG_7012.MOV@244.0-255.6s,IMG_2356.MOV,,3.0,4.5,6.0,1,,2.5,2.0,G08,put the wine bottle on top of the cabinet,co,4.5
+s3_11_G07,s3,G07,11,IMG_7012.MOV@262.0-275.3s,IMG_2357.MOV,,3.0,4.5,6.5,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,4.5
+s3_12_G06,s3,G06,12,IMG_7012.MOV@292.0-301.1s,IMG_2358.MOV,,3.5,3.5,4.5,1,,3.0,2.0,G03,put the bowl on the plate,co,3.5
+s3_13_G02,s3,G02,13,IMG_7012.MOV@309.0-326.2s,IMG_2359.MOV,,3.0,3.0,11.0,1,mo ngan xong dung lai ~2 s roi moi lay bat,2.5,2.0,ngoai_bo,close the top drawer,khong,3.0
+s3_14_G08,s3,G08,14,IMG_7012.MOV@334.0-346.4s,IMG_2360.MOV,,3.0,5.0,6.5,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,5.0
+s3_15_G10,s3,G10,15,IMG_7012.MOV@359.0-370.9s,IMG_2361.MOV,,4.5,4.5,7.0,1,,4.0,2.0,G04,put the bowl on the stove,co,4.5
+s3_16_G09,s3,G09,16,IMG_7012.MOV@380.0-391.4s,IMG_2362.MOV,,3.5,3.5,6.0,1,,3.0,2.0,G03,put the bowl on the plate,co,3.5
+s3_17_G05,s3,G05,17,IMG_7012.MOV@402.0-413.2s,IMG_2363.MOV,,3.0,4.5,6.0,1,,2.5,2.0,G08,put the wine bottle on top of the cabinet,co,4.5
+s3_18_G04,s3,G04,18,IMG_7012.MOV@422.0-435.1s,IMG_2364.MOV,,3.5,5.5,7.0,1,,3.0,2.0,G10,turn on the stove,co,5.5
+s3_19_G01,s3,G01,19,IMG_7012.MOV@448.0-458.4s,IMG_2365.MOV,,2.5,2.5,4.0,1,,2.0,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,2.5
+s3_20_G03,s3,G03,20,IMG_7012.MOV@467.0-478.2s,IMG_2366.MOV,,3.5,5.0,6.5,1,,3.0,2.0,G06,put the cream cheese in the bowl,co,5.0
+s3_21_G09,s3,G09,21,IMG_7012.MOV@493.0-504.0s,IMG_2367.MOV,,4.0,4.0,6.0,1,,3.5,2.0,G03,put the bowl on the plate,co,4.0
+s3_22_G07,s3,G07,22,IMG_7012.MOV@519.0-530.7s,IMG_2368.MOV,,3.5,4.5,6.5,1,,3.0,2.0,G05,put the bowl on top of the cabinet,co,4.5
+s3_23_G04,s3,G04,23,IMG_7012.MOV@537.0-550.8s,IMG_2369.MOV,,4.0,6.0,7.0,1,,3.5,2.0,G10,turn on the stove,co,6.0
+s3_24_G02,s3,G02,24,IMG_7012.MOV@579.0-594.7s,IMG_2371.MOV,,4.5,4.5,11.5,1,mo ngan xong dung lai ~2 s roi moi lay bat,4.0,2.0,ngoai_bo,close the top drawer,khong,4.5
+s3_25_G10,s3,G10,25,IMG_7012.MOV@602.0-615.4s,IMG_2372.MOV,,5.0,5.0,7.5,1,,4.5,2.0,G04,put the bowl on the stove,co,5.0
+s3_26_G03,s3,G03,26,IMG_7013.MOV@83.0-92.7s,IMG_2389.MOV,,3.0,4.5,5.5,1,"quay bu luc 19:04 ngay 1/12, camera tren = IMG_7013",2.5,2.0,G06,put the cream cheese in the bowl,co,4.5
+s3_27_G06,s3,G06,27,IMG_7012.MOV@628.0-636.8s,IMG_2373.MOV,,3.0,3.0,4.0,1,,2.5,2.0,G03,put the bowl on the plate,co,3.0
+s3_28_G05,s3,G05,28,IMG_7012.MOV@644.0-653.8s,IMG_2374.MOV,,2.5,4.0,5.0,1,,2.0,2.0,G08,put the wine bottle on top of the cabinet,co,4.0
+s3_29_G01,s3,G01,29,IMG_7012.MOV@665.0-675.1s,IMG_2375.MOV,,3.5,3.5,5.5,1,,3.0,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,3.5
+s3_30_G08,s3,G08,30,IMG_7012.MOV@708.5-720.9s,IMG_2377.MOV,,4.0,5.5,7.0,1,,3.5,2.5,G05,put the bowl on top of the cabinet,co,5.5
+s3_31_G09,s3,G09,31,IMG_7012.MOV@735.0-746.0s,IMG_2378.MOV,,3.0,3.0,5.5,1,,2.5,2.0,G03,put the bowl on the plate,co,3.0
+s3_32_G03,s3,G03,32,IMG_7012.MOV@751.0-761.3s,IMG_2379.MOV,,3.0,4.5,5.5,1,,2.5,2.0,G06,put the cream cheese in the bowl,co,4.5
+s3_33_G06,s3,G06,33,IMG_7012.MOV@781.0-789.0s,IMG_2380.MOV,,3.0,3.0,4.5,1,,2.5,2.0,G03,put the bowl on the plate,co,3.0
+s3_34_G07,s3,G07,34,IMG_7012.MOV@796.0-807.7s,IMG_2381.MOV,,3.0,4.0,6.0,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,4.0
+s3_35_G01,s3,G01,35,IMG_7012.MOV@817.0-827.9s,IMG_2382.MOV,,3.5,3.5,5.5,1,,3.0,2.0,G02,open the top drawer and put the bowl inside,co_gan_dung,3.5
+s3_36_G08,s3,G08,36,IMG_7012.MOV@835.0-846.3s,IMG_2383.MOV,,3.0,4.5,6.0,1,,2.5,2.0,G05,put the bowl on top of the cabinet,co,4.5
+s3_37_G04,s3,G04,37,IMG_7012.MOV@857.0-868.0s,IMG_2384.MOV,,3.0,4.5,6.0,1,,2.5,2.0,G10,turn on the stove,co,4.5
+s3_38_G10,s3,G10,38,IMG_7012.MOV@874.0-887.4s,IMG_2385.MOV,,4.0,4.0,6.5,1,,3.5,2.0,G04,put the bowl on the stove,co,4.0
+s3_39_G02,s3,G02,39,IMG_7012.MOV@897.0-910.7s,IMG_2386.MOV,,2.5,2.5,9.0,1,,2.0,2.0,ngoai_bo,close the top drawer,khong,2.5
+s3_40_G05,s3,G05,40,IMG_7012.MOV@919.5-930.7s,IMG_2387.MOV,,4.0,5.5,7.0,1,,3.5,2.5,G08,put the wine bottle on top of the cabinet,co,5.5
+s4_01_G01,s4,G01,1,IMG_7022.MOV@15.0-28.0s,IMG_2424.MOV,,5.0,5.0,7.5,1,,3.5,1.0,G02,open the top drawer and put the bowl inside,co_gan_dung,5.0
+s4_02_G01,s4,G01,2,IMG_7022.MOV@37.0-49.2s,IMG_2425.MOV,,5.0,5.0,7.0,1,"tay ao che gan camera ego luc 5,5-8 s (goc)",3.0,1.0,G02,open the top drawer and put the bowl inside,co_gan_dung,5.0
+s4_03_G01,s4,G01,3,IMG_7022.MOV@66.5-81.2s,IMG_2426.MOV,,6.0,6.0,9.0,1,"vo tay muon (2 s), tay nghi dai",4.0,2.5,G02,open the top drawer and put the bowl inside,co_gan_dung,6.0
+s4_04_G01,s4,G01,4,IMG_7022.MOV@109.0-123.5s,IMG_2427.MOV,,6.0,6.0,9.5,1,,4.0,1.0,G02,open the top drawer and put the bowl inside,co_gan_dung,6.0
+s4_05_G02,s4,G02,5,IMG_7022.MOV@146.0-162.7s,IMG_2428.MOV,,3.5,3.5,12.5,1,"mo ngan xong dua tay ve nha ~2,5 s roi moi lay bat",2.5,1.0,ngoai_bo,close the top drawer,khong,3.5
+s4_06_G02,s4,G02,6,IMG_7022.MOV@207.0-226.5s,IMG_2429.MOV,,4.5,4.5,15.0,1,mo ngan xong dua tay ve nha ~3 s roi moi lay bat,3.5,1.0,ngoai_bo,close the top drawer,khong,4.5
+s4_07_G02,s4,G02,7,IMG_7022.MOV@248.0-267.5s,IMG_2430.MOV,,3.5,3.5,13.0,1,mo ngan xong dua tay ve nha ~2 s roi moi lay bat,2.5,1.0,ngoai_bo,close the top drawer,khong,3.5
+s4_08_G02,s4,G02,8,IMG_7022.MOV@292.0-309.8s,IMG_2431.MOV,,4.0,4.0,11.5,1,,3.0,1.0,ngoai_bo,close the top drawer,khong,4.0
+s4_09_G04,s4,G04,9,IMG_7022.MOV@326.0-338.2s,IMG_2432.MOV,,2.5,4.0,5.5,1,,2.0,1.0,G10,turn on the stove,co,4.0
+s4_10_G04,s4,G04,10,IMG_7022.MOV@351.0-364.4s,IMG_2433.MOV,,3.5,5.5,7.0,1,,2.5,1.0,G10,turn on the stove,co,5.5
+s4_11_G04,s4,G04,11,IMG_7022.MOV@387.0-399.7s,IMG_2434.MOV,,4.5,5.5,7.0,1,,3.5,1.0,G10,turn on the stove,co,5.5
+s4_12_G04,s4,G04,12,IMG_7022.MOV@477.0-490.8s,IMG_2435.MOV,,4.5,5.5,7.0,1,,3.0,1.0,G10,turn on the stove,co,5.5
+s4_13_G05,s4,G05,13,IMG_7022.MOV@509.0-520.2s,IMG_2436.MOV,,3.0,4.5,6.0,1,,2.5,1.0,G08,put the wine bottle on top of the cabinet,co,4.5
+s4_14_G05,s4,G05,14,IMG_7022.MOV@557.5-572.0s,IMG_2438.MOV,,4.0,6.0,7.5,1,,3.0,1.5,G08,put the wine bottle on top of the cabinet,co,6.0
+s4_15_G05,s4,G05,15,IMG_7022.MOV@579.0-592.4s,IMG_2439.MOV,,4.5,6.0,7.5,1,,3.0,1.0,G08,put the wine bottle on top of the cabinet,co,6.0
+s4_16_G05,s4,G05,16,IMG_7022.MOV@679.0-691.8s,IMG_2443.MOV,,4.5,6.0,8.0,1,,3.0,1.0,G08,put the wine bottle on top of the cabinet,co,6.0
+s4_17_G06,s4,G06,17,IMG_7022.MOV@721.0-731.4s,IMG_2444.MOV,,3.5,3.5,5.5,1,,3.0,1.0,G03,put the bowl on the plate,co,3.5
+s4_18_G06,s4,G06,18,IMG_7022.MOV@744.0-756.3s,IMG_2445.MOV,,4.5,4.5,7.0,1,,3.5,1.0,G03,put the bowl on the plate,co,4.5
+s4_19_G06,s4,G06,19,IMG_7022.MOV@775.0-787.4s,IMG_2446.MOV,,4.5,4.5,7.0,1,tay kia giu bat khi bo hop vao,3.5,1.0,G03,put the bowl on the plate,co,4.5
+s4_20_G06,s4,G06,20,IMG_7022.MOV@841.0-854.0s,IMG_2447.MOV,,4.5,4.5,8.5,1,cam hop roi ngap ngung ~2 s truoc khi bo vao bat,3.0,2.0,G03,put the bowl on the plate,co,4.5
+s4_21_G07,s4,G07,21,IMG_7022.MOV@889.0-901.5s,IMG_2448.MOV,,4.5,6.0,7.5,1,,3.5,1.0,G05,put the bowl on top of the cabinet,co,6.0
+s4_22_G07,s4,G07,22,IMG_7022.MOV@909.5-924.4s,IMG_2449.MOV,,5.0,6.0,8.0,1,,3.5,1.5,G05,put the bowl on top of the cabinet,co,6.0
+s4_23_G07,s4,G07,23,IMG_7022.MOV@932.0-945.6s,IMG_2450.MOV,,4.5,5.5,7.0,1,,3.0,1.0,G05,put the bowl on top of the cabinet,co,5.5
+s4_24_G07,s4,G07,24,IMG_7022.MOV@1047.0-1059.6s,IMG_2453.MOV,,4.0,4.5,6.0,1,file ego khong co co xoay (khac cac file IMG_24xx khac),3.0,1.0,G05,put the bowl on top of the cabinet,co,4.5
+s4_25_G08,s4,G08,25,IMG_7023.MOV@36.0-47.6s,IMG_3571.MOV,,4.0,5.0,6.5,1,ego quay khung doc (1080x1920),3.0,2.0,G05,put the bowl on top of the cabinet,co,5.0
+s4_26_G08,s4,G08,26,IMG_7023.MOV@60.5-72.6s,IMG_3572.MOV,,4.0,5.0,6.5,1,,3.5,1.5,G05,put the bowl on top of the cabinet,co,5.0
+s4_27_G08,s4,G08,27,IMG_7023.MOV@94.5-106.6s,IMG_3574.MOV,,3.5,4.5,6.0,1,,2.0,1.5,G05,put the bowl on top of the cabinet,co,4.5
+s4_28_G08,s4,G08,28,IMG_7023.MOV@116.0-128.9s,IMG_3575.MOV,,4.0,5.0,6.5,1,,3.5,2.0,G05,put the bowl on top of the cabinet,co,5.0
+s4_29_G09,s4,G09,29,IMG_7023.MOV@149.5-160.1s,IMG_3576.MOV,,3.0,3.0,5.0,1,,2.5,1.5,G03,put the bowl on the plate,co,3.0
+s4_30_G09,s4,G09,30,IMG_7023.MOV@167.0-179.3s,IMG_3577.MOV,,3.5,3.5,6.0,1,,2.5,1.0,G03,put the bowl on the plate,co,3.5
+s4_31_G09,s4,G09,31,IMG_7023.MOV@183.5-194.3s,IMG_3578.MOV,,3.0,3.0,5.5,1,,2.0,1.5,G03,put the bowl on the plate,co,3.0
+s4_32_G09,s4,G09,32,IMG_7023.MOV@203.5-215.6s,IMG_3579.MOV,,4.0,4.0,6.0,1,sau khi day xong tay cham vao bat luc ~8 s (goc),3.5,1.5,G03,put the bowl on the plate,co,4.0
+s4_33_G10,s4,G10,33,IMG_7023.MOV@223.5-235.4s,IMG_3580.MOV,,4.5,4.5,6.0,1,tay cham dia khi rut ve (~8 s goc),2.5,1.5,G04,put the bowl on the stove,co,4.5
+s4_34_G10,s4,G10,34,IMG_7023.MOV@240.5-253.2s,IMG_3581.MOV,,5.0,5.0,6.5,1,,3.0,1.5,G04,put the bowl on the stove,co,5.0
+s4_35_G10,s4,G10,35,IMG_7023.MOV@255.5-267.4s,IMG_3582.MOV,,4.0,4.0,7.0,1,tay cham dia khi rut ve (~9 s goc),2.5,1.5,G04,put the bowl on the stove,co,4.0
+s4_36_G10,s4,G10,36,IMG_7023.MOV@275.0-286.2s,IMG_3583.MOV,,4.0,4.0,5.5,1,tay luot qua dia tren duong toi bep; ego nghieng manh 4 s dau,2.0,2.0,G04,put the bowl on the stove,co,4.0
+s4_37_G03,s4,G03,37,IMG_7023.MOV@294.5-304.0s,IMG_3584.MOV,,3.0,3.5,4.5,1,,2.0,1.5,G06,put the cream cheese in the bowl,co,3.5
+s4_38_G03,s4,G03,38,IMG_7023.MOV@316.5-328.5s,IMG_3585.MOV,,3.5,4.5,5.5,1,,2.5,1.5,G06,put the cream cheese in the bowl,co,4.5
+s4_39_G03,s4,G03,39,IMG_7023.MOV@335.5-347.6s,IMG_3586.MOV,,4.0,5.0,6.0,1,cham dia truoc (keo nhe) roi moi cam bat,3.0,1.5,G06,put the cream cheese in the bowl,co,5.0
+s4_40_G03,s4,G03,40,IMG_7023.MOV@353.5-363.4s,IMG_3587.MOV,,3.0,4.0,4.5,1,,2.5,1.5,G06,put the cream cheese in the bowl,co,4.0
