@@ -33,3 +33,15 @@ Mapping G01–G10 → task trùng đúng mapping B1. Đã kiểm `units.csv` == 
 - Bước chụp ảnh (3.3): bước kiểm "bếp tắt" dùng nhầm đối tượng (`flat_stove_1_cook_region` thay cho `flat_stove_1`), làm hỏng cả 21 lần chụp. Launcher đã ghi lỗi rồi chạy tiếp.
 - Cả 2 tiến trình rollout hỏng ngay ở bước đọc tham số (`from __future__ import annotations` làm hỏng `parser.wrap` của lerobot; Phần B từng gặp lỗi này và đã sửa ở `abbc73d`). Lỗi xảy ra trước khi tạo env và trước khi ghi bất kỳ file `.attempts` hay episode nào, nên không có kết quả và không có lần chạy nào được tính.
 - Đã sửa cả hai lỗi ở commit kế tiếp. Không đổi giao thức, không đổi `rollout_keys.csv`. Chạy lại launcher.
+
+## 2026-12-04 ~19:37: launcher bị tắt cùng phiên Claude Code (không phải crash của simulator)
+
+- Lần chạy thứ hai (commit `54ec310`, bắt đầu 19:14) chạy bằng 2 tiến trình, tốc độ khoảng 26,6 s/episode mỗi tiến trình. Nó bị tắt khi phiên Claude Code kết thúc, lúc đã có **126/188** episode.
+- 2 khóa (`moi:t6_e1_z3`, `moi:t8_e6_z3`) còn dở dang, có file `.attempts` nhưng chưa có JSON. Hai khóa này được chạy lại 1 lần với cùng seed, đúng luật crash. Trường hợp này giống u219 ở B1: tiến trình bị tắt, không phải simulator crash.
+- Mục 3.3: kiểm predicate tự động cho kết quả sai (cả 21 đều "NO"), nên được thay bằng kiểm bằng mắt cả 21 ảnh: OK. Xem `frames_s0_3_3.md`.
+
+## 2026-12-04 20:45: chạy tiếp 62 episode còn lại
+
+- GPU đang có job `bosung_c_rerun.py extract` của Trang (thư mục `vlia-cfg-official`; không phải B2; load khoảng 2). Trang đã cho tự xử lý lỗi và chạy tiếp, nên support chạy chung GPU với job này: **1 tiến trình** (RAM trống 8 GB, không đủ cho 2), chạy phần của worker 0 rồi đến phần của worker 1. Danh sách khóa, seed và đầu vào không đổi.
+- Launcher chạy tách khỏi phiên (`setsid nohup`), để không bị tắt nếu phiên kết thúc.
+- Tốc độ chạy có thể chậm hơn vì chung GPU. Điều này không ảnh hưởng đầu vào hay luật thành công của từng episode.

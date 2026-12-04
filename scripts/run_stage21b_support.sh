@@ -15,7 +15,11 @@ mkdir -p $OUT /media/dhqg/d3/logs /media/dhqg/d3/tmp
 say() { echo "$(date '+%F %T') $*" | tee -a $LOG; }
 # gates (PREREG_SUPPORT §5): no B2 / no GPU job, load < 8, RAM for 2 workers
 if pgrep -f "stage21b_partb.py run" >/dev/null; then say "STOP: a Part B runner is still running"; exit 1; fi
-[ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || { say "STOP: GPU busy"; nvidia-smi; exit 1; }
+if [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]; then
+  # SUPPORT_SHARED_GPU=1 (resume 2026-12-04 20:45): share the GPU with the author's own non-B2 job, 1 worker only
+  [ "${SUPPORT_SHARED_GPU:-0}" = 1 ] || { say "STOP: GPU busy"; nvidia-smi; exit 1; }
+  say "GPU shared with: $(nvidia-smi --query-compute-apps=pid --format=csv,noheader | xargs -I{} ps -o args= -p {} | cut -c1-120)"
+fi
 # load gate (author 2026-12-04): wait up to 5 min for load < 8 (it lags after B2 ends); if still >= 8, go on only
 # when every busy process (> 50% CPU now) is the author's own stage21c job; anything else -> STOP and report.
 for _ in $(seq 30); do LOAD=$(cut -d' ' -f1 /proc/loadavg); awk "BEGIN{exit !($LOAD < 8)}" && break; sleep 10; done
@@ -25,18 +29,23 @@ if ! awk "BEGIN{exit !($LOAD < 8)}"; then
   if [ -n "$OTHER" ]; then say "STOP: load $LOAD >= 8 from other jobs:"; for P in $OTHER; do ps -o pid=,user=,args= -p $P | cut -c1-200 | tee -a $LOG; done; exit 1; fi
   say "load $LOAD >= 8 but busy processes are only the author's stage21c job (author decision 2026-12-04): continue"
 fi
-AVAIL=$(free -g | awk '/^Mem:/{print $7}'); [ "$AVAIL" -ge 10 ] || { say "STOP: only ${AVAIL} GB RAM available (< 10 GB for 2 workers)"; exit 1; }
+NW=${SUPPORT_WORKERS:-2}; NEED=$((NW * 5))
+AVAIL=$(free -g | awk '/^Mem:/{print $7}'); [ "$AVAIL" -ge $NEED ] || { say "STOP: only ${AVAIL} GB RAM available (< ${NEED} GB for ${NW} workers)"; exit 1; }
 say "start support at $(git -C $REPO rev-parse --short HEAD); load $LOAD; RAM avail ${AVAIL} GB"
 venv() { (unset PYTHONPATH; SITEPKG=$($VPY -c 'import site; print(site.getsitepackages()[0])')
   export VLIA_ORACLE_ROOT=/media/dhqg/d3/datasets/libero_oracle/v0 HF_LEROBOT_HOME=/home/dhqg/.cache/huggingface/lerobot
   export PYTHONPATH="$SITEPKG:$REPO"; cd /home/dhqg/lerobot && $VPY "$@"); }
-venv $REPO/scripts/stage21b_support.py frames >> $LOG 2>&1 || say "frames step failed (logged; continuing: B1 ran these env/init)"
-for W in 0 1; do
-  venv $REPO/scripts/stage21b_support.py run --worker $W --policy.path=$VLIA --env.type=libero --env.task=libero_goal \
-    --eval.n_episodes=1 --eval.batch_size=1 --rename_map "$RENAME" > /media/dhqg/d3/logs/stage21b_support_w$W.log 2>&1 &
-  PIDS[$W]=$!
-done
-RC=0; for W in 0 1; do wait ${PIDS[$W]} || { say "worker $W exited non-zero"; RC=1; }; done
+if [ -f $REPO/results/stage21a_goal_recog/support/frames_s0_3_3.md ]; then say "frames already done; skipped"
+else venv $REPO/scripts/stage21b_support.py frames >> $LOG 2>&1 || say "frames step failed (logged; continuing: B1 ran these env/init)"; fi
+runw() { venv $REPO/scripts/stage21b_support.py run --worker $1 --policy.path=$VLIA --env.type=libero --env.task=libero_goal \
+    --eval.n_episodes=1 --eval.batch_size=1 --rename_map "$RENAME" >> /media/dhqg/d3/logs/stage21b_support_w$1.log 2>&1; }
+RC=0
+if [ "$NW" = 1 ]; then  # one process at a time: worker 0's share, then worker 1's share (same keys, same inputs)
+  runw 0 || { say "worker 0 exited non-zero"; RC=1; }; runw 1 || { say "worker 1 exited non-zero"; RC=1; }
+else
+  runw 0 & P0=$!; runw 1 & P1=$!
+  wait $P0 || { say "worker 0 exited non-zero"; RC=1; }; wait $P1 || { say "worker 1 exited non-zero"; RC=1; }
+fi
 N=$(ls $OUT/episodes/*.json 2>/dev/null | wc -l); say "rollouts on disk: $N / 188"
 [ $RC -eq 0 ] && [ "$N" -eq 188 ] || { say "STOP: incomplete; re-run this script to resume"; exit 1; }
 venv $REPO/scripts/stage21b_support.py analyze | tee -a $LOG
