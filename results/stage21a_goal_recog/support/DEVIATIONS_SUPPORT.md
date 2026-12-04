@@ -45,3 +45,9 @@ Mapping G01–G10 → task trùng đúng mapping B1. Đã kiểm `units.csv` == 
 - GPU đang có job `bosung_c_rerun.py extract` của Trang (thư mục `vlia-cfg-official`; không phải B2; load khoảng 2). Trang đã cho tự xử lý lỗi và chạy tiếp, nên support chạy chung GPU với job này: **1 tiến trình** (RAM trống 8 GB, không đủ cho 2), chạy phần của worker 0 rồi đến phần của worker 1. Danh sách khóa, seed và đầu vào không đổi.
 - Launcher chạy tách khỏi phiên (`setsid nohup`), để không bị tắt nếu phiên kết thúc.
 - Tốc độ chạy có thể chậm hơn vì chung GPU. Điều này không ảnh hưởng đầu vào hay luật thành công của từng episode.
+
+## 2026-12-04 20:55: support xong
+
+- Có 188/188 rollout mới; 0 crash (không khóa nào crash 2 lần).
+- 2 khóa còn dở từ lúc phiên bị tắt được chạy lại đúng 1 lần, cùng seed: `moi:t8_e6_z3` lúc 20:44:58, `moi:t6_e1_z3` lúc 20:51:17. Kết quả của lần chạy lại là kết quả của khóa.
+- Job `bosung_c_rerun.py extract` của Trang chạy chung GPU trong khoảng 20:44–20:50, rồi Trang tự dừng nó. Mọi episode đều chạy đủ 300 bước. Tốc độ: khoảng 24 s/episode khi chung GPU, khoảng 6 s/episode khi GPU rảnh.
