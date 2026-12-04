@@ -57,3 +57,5 @@ Cả 21 lần kiểm predicate đều ra "NO" giống hệt nhau trên mọi tas
 - task chưa hoàn thành sẵn ở bước đầu (`goal already true = no` ở cả 21).
 
 Mục 3.3: **OK theo kiểm bằng mắt.**
+
+Lý do bước kiểm predicate sai: theo `results/stage21_libero_goal/DEVIATIONS.md` mục 7 (nhánh `claude/stage21-libero-goal`), các predicate `is_close` / `turn_off` của LIBERO dùng bất đẳng thức chặt, nên trả về False khi qpos đúng bằng 0. Trong mọi init state, cả ba ngăn kéo và bếp đều ở qpos 0.0, tức là đóng / tắt.
