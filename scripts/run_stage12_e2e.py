@@ -11,6 +11,7 @@ import csv
 import glob
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -35,8 +36,8 @@ CAM = "observation.images.image"
 ENCODER = "google/siglip-so400m-patch14-384"
 TEMPLATES = {"T1": "a first-person photo of a person doing: {why}", "T0": "{why}"}
 SNAP_GLOB = str(Path.home() / ".cache/huggingface/lerobot/hub/datasets--lerobot--libero/snapshots/*/")
-WORK = Path("/media/dhqg/d3/vlia_outputs/stage12")
-RES = ROOT / "results/stage12_end_to_end"
+WORK = Path(os.environ.get("F_WORK", "/media/dhqg/d3/vlia_outputs/stage12"))  # cfg_official_300: env override
+RES = Path(os.environ.get("F_RES", str(ROOT / "results/stage12_end_to_end")))
 TABLE = "/media/dhqg/d3/vlia_outputs/libero_intention_only_v1/task_embeddings_v2.npz"
 EVAL = Path("/media/dhqg/d3/vlia_outputs/libero_intention_only_v1/eval")
 VLIA = "/media/dhqg/d3/vlia_outputs/libero_intention_only_v1/train/intention_only/seed_0/checkpoint_025000/pretrained_model"

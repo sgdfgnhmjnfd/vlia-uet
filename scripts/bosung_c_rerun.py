@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -25,8 +26,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SUP = Path("/media/dhqg/d3/vlia-sup")
-C_WORK = Path("/media/dhqg/d3/vlia_outputs/bosung_2026-11-20/c_rerun")
-RES = ROOT / "results/bosung_2026-11-20"
+C_WORK = Path(os.environ.get("C_WORK", "/media/dhqg/d3/vlia_outputs/bosung_2026-11-20/c_rerun"))  # cfg_official_300: env override
+RES = Path(os.environ.get("C_RES", str(ROOT / "results/bosung_2026-11-20")))
 OLD_REF = "origin/claude/stage15-supervised-early:results/stage15_supervised_early/e2e_sup_tokens.json"
 ROW = "E2E-sup-p25-CL"
 P = 25

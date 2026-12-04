@@ -526,7 +526,7 @@ def check_out(own) -> None:
     """New rows (closed-loop C) and non-default seeds write only below BOSUNG_OUT (or a /tmp test folder)."""
     new = own.seed_base != SEED0 or any(c in CL_CONDITIONS for c in own.conditions.split(","))
     o = str(Path(own.out).resolve())
-    if new and not (o.startswith(BOSUNG_OUT + "/") or o.startswith("/media/dhqg/d3/tmp/") or o.startswith("/tmp/")):
+    if new and not (o.startswith(BOSUNG_OUT + "/") or o.startswith("/media/dhqg/d3/vlia_outputs/cfg_official_300/") or o.startswith("/media/dhqg/d3/tmp/") or o.startswith("/tmp/")):
         raise SystemExit(f"REFUSE: --out {o} is outside {BOSUNG_OUT} for a new row / seed base {own.seed_base}")
 
 
