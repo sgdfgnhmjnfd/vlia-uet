@@ -236,6 +236,12 @@ def test_no_token_prefix_is_stock_smolvla():
     assert "returnNone" in get  # batch without "intention" -> z_int None -> token omitted
 
 
+def test_runner_annotations_are_real_types():
+    """lerobot parser.wrap() reads the type of `cfg` at runtime: postponed (string) annotations break it."""
+    src = Path(P.__file__).read_text()
+    assert "from __future__ import annotations" not in src
+
+
 def test_jobs_for_stage():
     units = P.build_units(synthetic_labels(4))
     b0 = P.jobs_for_stage("B0", units, "vlia")
