@@ -18,7 +18,7 @@ say() { echo "$(date '+%F %T') $*" | tee -a $O/STATE.md; }
 run() { env -u LD_LIBRARY_PATH -u CONDA_PREFIX -u PYTHONPATH -u AMENT_PREFIX_PATH "$@"; }
 
 # 0. wait: no Part B / support process, no compute process on the GPU
-while pgrep -f "stage21b_|run_stage21b" >/dev/null || [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]; do sleep 60; done
+while pgrep -f "^[^ ]*python[^ ]* [^ ]*stage21b_|^bash [^ ]*run_stage21b" >/dev/null || [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]; do sleep 60; done
 say "machine free (uptime: $(uptime | sed 's/.*load/load/'))"
 
 # 1. C rerun (Stage 15 code 2e865a6, fresh work folder) + Gate C
