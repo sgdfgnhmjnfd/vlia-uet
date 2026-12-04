@@ -1,0 +1,35 @@
+{
+ "weights_max_abs_diff": 0.0,
+ "batch_max_abs_diff": 0.0,
+ "cfg_fields_differing": {
+  "push_to_hub": [
+   "False",
+   "True"
+  ],
+  "repo_id": [
+   "None",
+   "pepijn223/smolvla_libero"
+  ],
+  "pretrained_path": [
+   "None",
+   "lerobot/smolvla_base"
+  ],
+  "normalization_mapping": [
+   "{'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>, 'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>, 'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>}",
+   "{'VISUAL': 'IDENTITY', 'STATE': 'MEAN_STD', 'ACTION': 'MEAN_STD'}"
+  ],
+  "scheduler_decay_steps": [
+   "30000",
+   "25000"
+  ]
+ },
+ "loss_ours": 3.0285305976867676,
+ "loss_stock": 3.0285305976867676,
+ "loss_abs_diff": 0.0,
+ "G1a_pass": true,
+ "loss_plain_empty": 3.110874652862549,
+ "loss_vlia_zero_adapter_token_on": 3.195164203643799,
+ "G1b_token_on_abs_diff": 0.08428955078125,
+ "loss_vlia_token_off": 3.110874652862549,
+ "G1b_token_off_abs_diff": 0.0
+}

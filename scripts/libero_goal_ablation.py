@@ -20,6 +20,7 @@ Resumable: one JSON per (condition, task, episode) under DIR/episodes/.
 
 import argparse
 import json
+import os
 import math
 import sys
 import time
@@ -174,7 +175,7 @@ def run(own, rest) -> int:
     def main(cfg: EvalPipelineConfig):
         cfg_json = json.loads(Path(cfg.policy.pretrained_path, "config.json").read_text())
         assert cfg_json["output_features"]["action"]["shape"] == [7], "action dim must be 7"
-        assert cfg_json["empty_cameras"] == 1, "empty_cameras must be 1"
+        assert cfg_json["empty_cameras"] == (0 if os.environ.get("VLIA_RECIPE") == "official" else 1), "empty_cameras must be 1 (0 under recipe R*)"
         set_seed(cfg.seed)
         envs = make_env(cfg.env, n_envs=1, use_async_envs=False, trust_remote_code=cfg.trust_remote_code)
         suite = next(iter(envs))
