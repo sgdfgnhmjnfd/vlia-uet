@@ -1,0 +1,13 @@
+row,vs,diff_pp,ci_lo,ci_hi,b_row_only,c_ref_only,mcnemar_p,tie_lt5pp
+C,I-only,0.0,-1.7,1.7,3,3,1.0,True
+C,I-wrong,32.4,27.1,37.8,97,0,1.26e-29,False
+C,correct,-7.0,-12.7,-1.3,27,48,0.0203,False
+F,I-only,-8.4,-12.0,-5.0,3,28,4.65e-06,False
+F,I-wrong,24.1,19.4,29.1,72,0,4.24e-22,False
+F,correct,-15.4,-21.4,-9.4,22,68,1.25e-06,False
+F-ask,I-only,-1.3,-3.3,0.7,3,7,0.344,True
+F-ask,I-wrong,31.1,25.8,36.5,93,0,2.02e-28,False
+F-ask,correct,-8.4,-14.0,-2.7,24,49,0.00463,False
+G,I-only,-29.4,-35.1,-24.1,4,92,8.76e-23,False
+G,I-wrong,3.0,1.3,5.0,9,0,0.00391,True
+G,correct,-36.5,-42.1,-30.8,4,113,9.25e-29,False

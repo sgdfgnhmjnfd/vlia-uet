@@ -1,0 +1,227 @@
+{
+ "units": [
+  [
+   0,
+   19
+  ],
+  [
+   0,
+   24
+  ],
+  [
+   1,
+   7
+  ],
+  [
+   1,
+   9
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   19
+  ],
+  [
+   3,
+   23
+  ],
+  [
+   4,
+   14
+  ],
+  [
+   4,
+   18
+  ],
+  [
+   5,
+   18
+  ],
+  [
+   5,
+   21
+  ],
+  [
+   6,
+   16
+  ],
+  [
+   6,
+   28
+  ],
+  [
+   7,
+   20
+  ],
+  [
+   7,
+   23
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   8,
+   24
+  ],
+  [
+   9,
+   0
+  ],
+  [
+   9,
+   22
+  ]
+ ],
+ "equal": 20,
+ "rows": [
+  {
+   "task": 0,
+   "demo": 19,
+   "equal": true,
+   "new": "I want the robot arm to pick up the can and place it into the basket.",
+   "stored": "I want the robot arm to pick up the can and place it into the basket."
+  },
+  {
+   "task": 0,
+   "demo": 24,
+   "equal": true,
+   "new": "I want the robot arm to pick up the bottle and place it in the basket.",
+   "stored": "I want the robot arm to pick up the bottle and place it in the basket."
+  },
+  {
+   "task": 1,
+   "demo": 7,
+   "equal": true,
+   "new": "I want the robot arm to pick up the can and place it into the basket.",
+   "stored": "I want the robot arm to pick up the can and place it into the basket."
+  },
+  {
+   "task": 1,
+   "demo": 9,
+   "equal": true,
+   "new": "I want the robot arm to pick up the can and place it into the basket.",
+   "stored": "I want the robot arm to pick up the can and place it into the basket."
+  },
+  {
+   "task": 2,
+   "demo": 0,
+   "equal": true,
+   "new": "I want the robot arm to place the frying pan on the stove.",
+   "stored": "I want the robot arm to place the frying pan on the stove."
+  },
+  {
+   "task": 2,
+   "demo": 2,
+   "equal": true,
+   "new": "I want the robot arm to place the frying pan on the stove.",
+   "stored": "I want the robot arm to place the frying pan on the stove."
+  },
+  {
+   "task": 3,
+   "demo": 19,
+   "equal": true,
+   "new": "I want the robot arm to pick up the bottle and place it on the cutting board.",
+   "stored": "I want the robot arm to pick up the bottle and place it on the cutting board."
+  },
+  {
+   "task": 3,
+   "demo": 23,
+   "equal": true,
+   "new": "I want the robot arm to pick up the bottle and place it on top of the plate.",
+   "stored": "I want the robot arm to pick up the bottle and place it on top of the plate."
+  },
+  {
+   "task": 4,
+   "demo": 14,
+   "equal": true,
+   "new": "I want the robot arm to place the coffee cup on the table next to the other two cups and plates.",
+   "stored": "I want the robot arm to place the coffee cup on the table next to the other two cups and plates."
+  },
+  {
+   "task": 4,
+   "demo": 18,
+   "equal": true,
+   "new": "I want the robot arm to pour coffee from the red mug into the white mug on the table.",
+   "stored": "I want the robot arm to pour coffee from the red mug into the white mug on the table."
+  },
+  {
+   "task": 5,
+   "demo": 18,
+   "equal": true,
+   "new": "I want the robot arm to pick up the book and place it on top of the box.",
+   "stored": "I want the robot arm to pick up the book and place it on top of the box."
+  },
+  {
+   "task": 5,
+   "demo": 21,
+   "equal": true,
+   "new": "I want the robot arm to pick up the book and place it on top of the coffee maker.",
+   "stored": "I want the robot arm to pick up the book and place it on top of the coffee maker."
+  },
+  {
+   "task": 6,
+   "demo": 16,
+   "equal": true,
+   "new": "I want the robot arm to pick up the chocolate bar from the table and place it on the plate.",
+   "stored": "I want the robot arm to pick up the chocolate bar from the table and place it on the plate."
+  },
+  {
+   "task": 6,
+   "demo": 28,
+   "equal": true,
+   "new": "I want the robot arm to pick up the red mug and place it on the table next to the white mug.",
+   "stored": "I want the robot arm to pick up the red mug and place it on the table next to the white mug."
+  },
+  {
+   "task": 7,
+   "demo": 20,
+   "equal": true,
+   "new": "I want the robot arm to pick up the bottle and place it on top of the can.",
+   "stored": "I want the robot arm to pick up the bottle and place it on top of the can."
+  },
+  {
+   "task": 7,
+   "demo": 23,
+   "equal": true,
+   "new": "I want the robot arm to pick up the bottle and place it on top of the can.",
+   "stored": "I want the robot arm to pick up the bottle and place it on top of the can."
+  },
+  {
+   "task": 8,
+   "demo": 11,
+   "equal": true,
+   "new": "I want the robot arm to pick up the first coffee pot and place it on the stove.",
+   "stored": "I want the robot arm to pick up the first coffee pot and place it on the stove."
+  },
+  {
+   "task": 8,
+   "demo": 24,
+   "equal": true,
+   "new": "I want the robot arm to pick up the left coffee maker and place it on the stove.",
+   "stored": "I want the robot arm to pick up the left coffee maker and place it on the stove."
+  },
+  {
+   "task": 9,
+   "demo": 0,
+   "equal": true,
+   "new": "I want the robot arm to pick up the coffee from the coffee machine and place it into the mug on the table.",
+   "stored": "I want the robot arm to pick up the coffee from the coffee machine and place it into the mug on the table."
+  },
+  {
+   "task": 9,
+   "demo": 22,
+   "equal": true,
+   "new": "I want the coffee machine to dispense coffee into the gray mug on the table.",
+   "stored": "I want the coffee machine to dispense coffee into the gray mug on the table."
+  }
+ ]
+}

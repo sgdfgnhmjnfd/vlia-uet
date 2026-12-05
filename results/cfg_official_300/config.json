@@ -1,0 +1,48 @@
+{
+ "prereg_sha256": "d4798b2d7d908a1a6cef2544185bad6a6270515e10bf8f8330959fc29608e278",
+ "units": 299,
+ "missing_unit": "8,29",
+ "checkpoint": "train_official/vlia/intention_only/seed_1000/checkpoint_025000",
+ "VLIA_RECIPE": "official",
+ "token_table": "/media/dhqg/d3/vlia_outputs/train_100k/eval_token_table.npz",
+ "episodes": "/media/dhqg/d3/vlia_outputs/cfg_official_300/rollouts/episodes",
+ "controls": "/media/dhqg/d3/vlia_outputs/train_official/eval",
+ "gate_C": "299/299 equal bosung, 298 correct",
+ "gate_F": {
+  "tau": 0.010561074356263286,
+  "asks": 51,
+  "correct": 209
+ },
+ "g_check_equal": 20,
+ "g_sentence_correct": 92,
+ "bootstrap": {
+  "B": 10000,
+  "seed": 0
+ },
+ "split_by_route_choice": {
+  "C": {
+   "right_task_n": 298,
+   "right_task_success": 97,
+   "wrong_task_n": 1,
+   "wrong_task_success": 0
+  },
+  "F": {
+   "right_task_n": 209,
+   "right_task_success": 72,
+   "wrong_task_n": 90,
+   "wrong_task_success": 0
+  },
+  "G": {
+   "right_task_n": 92,
+   "right_task_success": 4,
+   "wrong_task_n": 207,
+   "wrong_task_success": 5
+  }
+ },
+ "c_vs_ionly_2x2": {
+  "C1_Ionly1": 94,
+  "C1_Ionly0": 3,
+  "C0_Ionly1": 3,
+  "C0_Ionly0": 199
+ }
+}
